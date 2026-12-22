@@ -1,3 +1,4 @@
+import { Linkedin, Mail } from "lucide-react";
 import { profile, socials } from "@/data/site";
 import MagnetJs from "./reactbits/Magnet";
 import { loose } from "./reactbits/loose";
@@ -8,9 +9,10 @@ const Magnet = loose(MagnetJs);
 // A small pull: the buttons drift at most 8px toward the pointer (off for touch and reduced motion).
 const pull = { padding: 40, magnetStrength: 5, maxOffset: 8 };
 
-// GitHub is a button next to "View work"; the remaining links sit in the small row below.
+// GitHub is a button next to "View work"; LinkedIn and Email are smaller pills right below.
 const github = socials.find((s) => s.label === "GitHub")!;
-const others = socials.filter((s) => s !== github);
+const linkedin = socials.find((s) => s.label === "LinkedIn")!;
+const pill = "flex items-center gap-2 rounded-full border border-rule bg-paper/70 px-4 py-2 text-sm text-fg/85 transition hover:border-accent hover:text-accent";
 
 /** Sets profile.positioningAccent (a word or phrase) in Instrument Serif italic. */
 function Positioning() {
@@ -72,14 +74,16 @@ export default function Hero() {
             </Magnet>
           </div>
 
-          <ul className="hero-rest mt-8 flex gap-6 text-sm text-muted" style={d(240)}>
-            {others.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-fg">{s.label}</a>
-              </li>
-            ))}
-            <li><a href={`mailto:${profile.email}`} className="hover:text-fg">Email</a></li>
-          </ul>
+          <div className="hero-rest mt-3 flex flex-wrap gap-3" style={d(240)}>
+            <a href={linkedin.href} target="_blank" rel="noopener noreferrer" className={pill}>
+              <Linkedin aria-hidden="true" size={16} />
+              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a href={`mailto:${profile.email}`} className={pill}>
+              <Mail aria-hidden="true" size={16} />
+              Email
+            </a>
+          </div>
         </section>
       </div>
     </div>
