@@ -11,7 +11,7 @@ const pull = { padding: 40, magnetStrength: 5, maxOffset: 8 };
 const github = socials.find((s) => s.label === "GitHub")!;
 const others = socials.filter((s) => s !== github);
 
-/** Sets profile.positioningAccent (one word) in Instrument Serif italic. */
+/** Sets profile.positioningAccent (a word or phrase) in Instrument Serif italic. */
 function Positioning() {
   const [before, after] = profile.positioning.split(profile.positioningAccent);
   if (after === undefined) return <>{profile.positioning}</>;
@@ -45,7 +45,7 @@ export default function Hero() {
 
         <p className="hero-rest mt-6 max-w-xl text-xl leading-snug text-fg/90 sm:text-2xl" style={d(60)}><Positioning /></p>
         <p className="hero-rest mt-3 max-w-xl text-muted" style={d(120)}>
-          {profile.role} in {profile.location}. {profile.education}.
+          {profile.current} in {profile.location}. {profile.education}.
         </p>
 
         <div className="hero-rest mt-8 flex flex-wrap gap-3" style={d(180)}>

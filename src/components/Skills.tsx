@@ -30,7 +30,7 @@ function Logo({ skill, logos }: { skill: string; logos: Record<string, string> |
 
 /**
  * Skills as two logo rows scrolling in opposite directions (CSS only, see .loop in globals.css).
- * Hovering, focusing or tapping a chip highlights the project rows that use it (data-lit) and names them below.
+ * Hovering, focusing or tapping a chip highlights the project rows that use it (data-lit).
  */
 export default function Skills() {
   const [hovered, setHovered] = useState<string | null>(null);
@@ -41,7 +41,6 @@ export default function Skills() {
   useEffect(() => {
     import("@/data/logos").then((m) => setLogos(m.logos));
   }, []);
-  const uses = active ? usedIn(active) : [];
 
   useEffect(() => {
     const ids = (active ? usedIn(active) : []).map(({ p }) => `project-${p.id}`);
@@ -98,22 +97,6 @@ export default function Skills() {
         ))}
       </div>
 
-      <p aria-live="polite" className="mt-4 min-h-[1.5rem] text-sm text-muted">
-        {!active
-          ? "Hover or tap a skill to see which projects use it."
-          : uses.length
-            ? <>
-                <span className="text-fg">{active}</span> is used in{" "}
-                {uses.map(({ p, n }, k) => (
-                  <span key={p.id}>
-                    {k > 0 && (k === uses.length - 1 ? " and " : ", ")}
-                    <a href={`#project-${p.id}`} className="text-accent underline-offset-4 hover:underline">{n} {p.title}</a>
-                  </span>
-                ))}
-                .
-              </>
-            : <><span className="text-fg">{active}</span> isn&apos;t part of these six projects.</>}
-      </p>
     </section>
   );
 }

@@ -4,9 +4,11 @@
 
 export const profile = {
   name: "Puneeth Raj",
-  role: "AI Engineer",
-  positioning: "I build AI systems that show their evidence: retrieval (RAG), voice agents and computer vision.",
-  positioningAccent: "evidence", // this one word is set in the serif italic
+  // From the LinkedIn headline: Development Intern @ Proxim Wireless | Aspiring AI Engineer | Python · Machine Learning · Automation
+  role: "Aspiring AI Engineer",
+  current: "Development Intern at Proxim Wireless",
+  positioning: "Aspiring AI Engineer working with Python, machine learning and automation.",
+  positioningAccent: "machine learning", // set in the serif italic
   // One value drives every availability mention on the site.
   availability: "Open to AI/ML roles",
   education: "B.Tech Computer Science (AI & ML specialization), Sreyas Institute. Final year, graduating May 2027",
@@ -205,19 +207,19 @@ export interface TimelineItem {
 /** Newest first. */
 export const experience: TimelineItem[] = [
   {
-    id: "qa-intern",
-    when: "Mar 2026 – now",
-    title: "QA Automation Intern",
-    org: "Terabeam Proxim Wireless, Hyderabad",
-    line: "Building Selenium + Java test suites and tooling that widen coverage and cut manual QA effort.", // TODO(puneeth): add a number (tests automated, hours saved)
-    projectId: "selenium-framework",
+    id: "dev-intern",
+    when: "Apr 2026 – now",
+    title: "Development Intern",
+    org: "Proxim Wireless, Hyderabad",
+    line: "Developed and integrated new features into the existing GUI, enhancing application functionality.",
   },
   {
-    id: "web-intern",
+    id: "qa-intern",
     when: "Oct 2025 – Mar 2026",
-    title: "Web Development Intern",
-    org: "Terabeam Proxim Wireless, Hyderabad",
-    line: "Shipped React features with REST integrations in a product used by real customers.",
+    title: "QA Automation Engineer Intern",
+    org: "Proxim Wireless, Hyderabad",
+    line: "Developed automated testing tools to reduce manual effort and improve testing efficiency.",
+    projectId: "selenium-framework",
   },
 ];
 
