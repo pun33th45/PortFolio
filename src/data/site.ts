@@ -36,6 +36,8 @@ export interface Project {
   title: string;
   tagline: string;
   size: "featured" | "standard" | "small";
+  /** Filter group in the Work section. */
+  area: (typeof areas)[number];
   /** The problem (case studies) or a plain description of what it is. */
   problem: string;
   /** Pipeline steps, in order. Drawn as the architecture diagram. */
@@ -55,6 +57,9 @@ export interface Project {
   media?: { src: string; poster: string; caption: string };
 }
 
+/** Work filter groups, in display order. */
+export const areas = ["Retrieval", "Voice", "Vision", "Automation", "Testing"] as const;
+
 const gh = (repo: string) => `https://github.com/pun33th45/${repo}`;
 
 /** The only projects on the site, in display order. The first one is featured. */
@@ -65,6 +70,7 @@ export const projects: Project[] = [
     title: "ChronoLegal",
     tagline: "AI legal research assistant",
     size: "featured",
+    area: "Retrieval",
     problem:
       "Court judgments are long and hard to search. Finding the passage that answers a question means reading the whole document.",
     pipeline: [
@@ -107,6 +113,7 @@ export const projects: Project[] = [
     title: "Voice Check-In",
     tagline: "AI voice agent for healthcare",
     size: "standard",
+    area: "Voice",
     problem:
       "Between visits, care teams can't see how older patients (55+) are doing, and many patients won't type into apps.",
     pipeline: [
@@ -132,6 +139,7 @@ export const projects: Project[] = [
     title: "DevInsight AI",
     tagline: "RAG developer assistant",
     size: "standard",
+    area: "Retrieval",
     problem: "Understanding an unfamiliar codebase takes hours.",
     pipeline: [
       "Upload a zip or source files",
@@ -157,6 +165,7 @@ export const projects: Project[] = [
     title: "Road Obstacle Detection",
     tagline: "YOLOv8 detection dashboard",
     size: "standard",
+    area: "Vision",
     problem:
       "A Streamlit dashboard for real-time road obstacle detection on images, videos and a live webcam/RTSP feed, with per-class analytics charts.",
     pipeline: [
@@ -178,6 +187,7 @@ export const projects: Project[] = [
     title: "n8n Workflow Generator",
     tagline: "Plain English to importable automations",
     size: "standard",
+    area: "Automation",
     problem: "Describe an automation in plain English and get a valid n8n workflow, ready to import.",
     pipeline: [
       "Plain-English description",
@@ -196,6 +206,7 @@ export const projects: Project[] = [
     title: "Selenium E-Commerce Test Framework",
     tagline: "QA automation",
     size: "small",
+    area: "Testing",
     problem:
       "A Page Object Model framework that tests login, product search, add-to-cart and checkout on automationexercise.com, with Extent HTML reports, failure screenshots and Log4j2 logging.",
     pipeline: ["Page objects", "TestNG suites: login, search, cart, checkout", "Extent HTML report + failure screenshots + Log4j2 logs"],

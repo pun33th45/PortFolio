@@ -1,4 +1,5 @@
-import { certifications, experience, profile, projects, toolbox } from "@/data/site";
+import { certifications, experience, profile, projects } from "@/data/site";
+import Toolbox from "./Toolbox";
 import { SectionHeading } from "./ui";
 
 export default function Experience() {
@@ -44,14 +45,8 @@ export default function Experience() {
 
       <div className="mt-14 border-t border-rule pt-8">
         <h3 className="font-semibold">Toolbox</h3>
-        <dl className="mt-4 grid gap-4 sm:grid-cols-3">
-          {toolbox.map((t) => (
-            <div key={t.group}>
-              <dt className="font-mono text-xs text-muted">{t.group}</dt>
-              <dd className="mt-1 text-sm text-fg/85">{t.items.join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="mt-1 text-sm text-muted">Pick a skill to see which projects use it.</p>
+        <Toolbox />
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Work from "@/components/Work";
+import FeaturedReveal from "@/components/FeaturedReveal";
 import Experience from "@/components/Experience";
 import Contact, { Footer } from "@/components/Contact";
 import ChatLauncher from "@/components/ChatLauncher";
@@ -19,6 +20,7 @@ export default function Home() {
         <Hero />
         {/* Runs the intro as soon as the h1 above is parsed (see introScript.ts). */}
         <script dangerouslySetInnerHTML={{ __html: introRun }} />
+        <FeaturedReveal />
         <Work />
         <Experience />
         <Contact />

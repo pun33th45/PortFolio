@@ -1,8 +1,47 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { CHAT_MAX_CHARS } from "@/lib/chat-config";
+import { theme } from "@/data/themes";
+import ContextMeterJs from "./reactbits/ContextMeter";
+import SourceStackJs from "./reactbits/SourceStack";
+import { loose } from "./reactbits/loose";
 
-type Msg = { role: "user" | "assistant"; content: string; notice?: boolean };
+const ContextMeter = loose(ContextMeterJs);
+const SourceStack = loose(SourceStackJs);
+
+type Source = { title: string; href: string };
+type Msg = { role: "user" | "assistant"; content: string; notice?: boolean; sources?: Source[] };
+
+/** How many past messages go back to the model with each question (the server accepts up to 10 in total). */
+const MEMORY = 8;
+const remembered = (messages: Msg[]) => messages.filter((m) => !m.notice && m.content).slice(-MEMORY);
+
+/** The site sections the server retrieved for this answer (X-Chat-Sources header). */
+function readSources(res: Response): Source[] {
+  try {
+    const list = JSON.parse(decodeURIComponent(res.headers.get("X-Chat-Sources") ?? "")) as Source[];
+    return Array.isArray(list) ? list.filter((s) => s.href?.startsWith("#")) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** The sections an answer drew on, as a compact stack; a click jumps there and closes the chat. */
+function Sources({ sources, onNavigate }: { sources: Source[]; onNavigate: () => void }) {
+  return (
+    <div className="mt-2" onClickCapture={(e) => (e.target as Element).closest("a[href^='#']") && onNavigate()}>
+      <SourceStack
+        sources={sources.map((s) => ({ publisher: s.title, title: "Jump to this section", href: s.href, color: "#2A2A30" }))}
+        label={sources.length === 1 ? "Source" : "Sources"}
+        showExcerpt={false}
+        newTab={false}
+        width="100%"
+        surfaceColor="rgb(var(--c-paper))"
+        color="rgb(var(--c-fg))"
+      />
+    </div>
+  );
+}
 
 const SUGGESTIONS = [
   "What's his strongest ML project?",
@@ -36,6 +75,8 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
   const inputRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
 
+  const memory = remembered(messages);
+
   useEffect(() => { if (open) inputRef.current?.focus(); }, [open]);
   useEffect(() => { logRef.current?.scrollTo({ top: logRef.current.scrollHeight }); }, [messages]);
 
@@ -43,13 +84,14 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
     const q = question.trim().slice(0, CHAT_MAX_CHARS);
     if (!q || busy) return;
     // Only completed question/answer pairs go back as history; notices (errors) never do.
-    const history = messages.filter((m) => !m.notice && m.content).slice(-8).map(({ role, content }) => ({ role, content }));
+    const history = remembered(messages).map(({ role, content }) => ({ role, content }));
     setMessages((m) => [...m, { role: "user", content: q }, { role: "assistant", content: "" }]);
     setInput("");
     setBusy(true);
 
+    let sources: Source[] = [];
     const update = (content: string, notice = false) =>
-      setMessages((m) => [...m.slice(0, -1), { role: "assistant", content, notice }]);
+      setMessages((m) => [...m.slice(0, -1), { role: "assistant", content, notice, sources }]);
 
     try {
       const res = await fetch("/api/chat", {
@@ -57,10 +99,12 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: [...history, { role: "user", content: q }] }),
       });
+      sources = readSources(res);
       if (!res.ok || !res.body) {
         const { error } = await res.json().catch(() => ({ error: "" }));
         // Drop the unanswered question from history by marking both as notices.
-        setMessages((m) => [...m.slice(0, -2), { ...m[m.length - 2], notice: true }, { role: "assistant", content: error || "Something went wrong. Try again.", notice: true }]);
+        // Sources stay: when the assistant is offline (503) they still point to the right sections.
+        setMessages((m) => [...m.slice(0, -2), { ...m[m.length - 2], notice: true }, { role: "assistant", content: error || "Something went wrong. Try again.", notice: true, sources }]);
         return;
       }
       const reader = res.body.getReader();
@@ -92,6 +136,25 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         <button onClick={onClose} className="rounded-full px-3 py-1 text-sm text-muted hover:text-fg">Close</button>
       </div>
 
+      {memory.length > 0 && (
+        <div className="border-b border-rule px-4 py-2">
+          <ContextMeter
+            title="Chat memory"
+            unit="messages"
+            limit={MEMORY}
+            segments={16}
+            width="100%"
+            radius={18}
+            items={[
+              { label: "Your questions", tokens: memory.filter((m) => m.role === "user").length, color: theme.accent },
+              { label: "Answers", tokens: memory.filter((m) => m.role === "assistant").length, color: theme.muted },
+            ]}
+            surfaceColor="rgb(var(--c-paper))"
+            color="rgb(var(--c-fg))"
+          />
+        </div>
+      )}
+
       <div ref={logRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm" aria-live="polite">
         {messages.length === 0 && (
           <div className="space-y-3">
@@ -109,9 +172,13 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
           m.role === "user" ? (
             <p key={i} className="ml-8 rounded-xl bg-paper px-3 py-2 text-fg/90">{m.content}</p>
           ) : (
-            <p key={i} className={`mr-4 leading-relaxed ${m.notice ? "text-muted" : "text-fg"}`}>
-              {m.content ? <Answer text={m.content} onNavigate={onClose} /> : <span className="text-muted">Thinking…</span>}
-            </p>
+            <div key={i} className="mr-4">
+              <p className={`leading-relaxed ${m.notice ? "text-muted" : "text-fg"}`}>
+                {m.content ? <Answer text={m.content} onNavigate={onClose} /> : <span className="text-muted">Thinking…</span>}
+              </p>
+              {/* Shown once the answer has finished streaming. */}
+              {m.sources && m.sources.length > 0 && !(busy && i === messages.length - 1) && <Sources sources={m.sources} onNavigate={onClose} />}
+            </div>
           ),
         )}
       </div>

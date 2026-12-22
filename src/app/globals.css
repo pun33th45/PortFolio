@@ -117,3 +117,6 @@ html[data-intro="run"] .hero-rest { transform: translateY(18px); transition: non
   /* The one motion kept: a short fade of the hero (id selector outranks the rule above). */
   html[data-intro="reduced"] #top { animation: hero-fade 300ms ease-out !important; }
 }
+
+/* Work filter: cards use display utilities, so the hidden attribute needs to win. */
+#work [data-area][hidden] { display: none !important; }

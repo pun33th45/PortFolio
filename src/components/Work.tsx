@@ -1,7 +1,28 @@
 import Image from "next/image";
 import { experience, projects, type Project } from "@/data/site";
+import { theme } from "@/data/themes";
 import CaseStudyDialog from "./CaseStudyDialog";
+import SpotlightCardJs from "./reactbits/SpotlightCard";
+import { loose } from "./reactbits/loose";
+import WorkFilter from "./WorkFilter";
 import { Pipeline, ProjectLinks, SectionHeading, Tags } from "./ui";
+
+const SpotlightCard = loose(SpotlightCardJs);
+
+/** Card props for the dark theme: cyan light, the site's surface, 1px rule border and inner highlight. */
+const spotlight = (p: Project) => ({
+  as: "article",
+  id: `project-${p.id}`,
+  "data-area": p.area,
+  spotlightColor: theme.accent,
+  intensity: 0.12,
+  borderGlow: 0.5,
+  style: {
+    "--spotlight-card-surface": "rgb(var(--c-surface))",
+    "--spotlight-card-border": "var(--rule)",
+    "--spotlight-card-shadow": "inset 0 1px 0 rgb(255 255 255 / 0.04)",
+  },
+});
 
 // Mobile shows only title, tagline and key result per card; everything else is behind "Read case study".
 const DESKTOP_ONLY = "hidden md:block";
@@ -10,6 +31,7 @@ export default function Work() {
   return (
     <section id="work" className="mx-auto max-w-page px-5 py-20 sm:px-8">
       <SectionHeading title="Selected work" intro="Retrieval systems, an AI voice agent, computer vision and test automation, each with the evidence behind it." />
+      <WorkFilter />
       {projects.filter((p) => p.size === "featured").map((p) => <Featured key={p.id} p={p} />)}
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {projects.filter((p) => p.size === "standard").map((p) => <Card key={p.id} p={p} />)}
@@ -45,7 +67,7 @@ function Metrics({ p, large = false }: { p: Project; large?: boolean }) {
 
 function Featured({ p }: { p: Project }) {
   return (
-    <article id={`project-${p.id}`} className="rounded-3xl border border-rule bg-surface p-6 shadow-soft sm:p-10">
+    <SpotlightCard {...spotlight(p)} className="p-6 sm:p-10">
       <p className="text-muted">{p.tagline}</p>
       <h3 className="mt-1 text-4xl font-semibold tracking-tight sm:text-5xl">{p.title}</h3>
       <KeyResult p={p} />
@@ -71,13 +93,13 @@ function Featured({ p }: { p: Project }) {
           <div className={DESKTOP_ONLY}><ProjectLinks p={p} /></div>
         </div>
       </div>
-    </article>
+    </SpotlightCard>
   );
 }
 
 function Card({ p }: { p: Project }) {
   return (
-    <article id={`project-${p.id}`} className="flex flex-col rounded-3xl border border-rule bg-surface p-6 shadow-soft sm:p-8">
+    <SpotlightCard {...spotlight(p)} className="flex flex-col p-6 sm:p-8">
       <p className="text-sm text-muted">{p.tagline}</p>
       <h3 className="mt-1 text-2xl font-semibold tracking-tight">{p.title}</h3>
       <KeyResult p={p} />
@@ -94,14 +116,14 @@ function Card({ p }: { p: Project }) {
           <div className={DESKTOP_ONLY}><ProjectLinks p={p} /></div>
         </div>
       </div>
-    </article>
+    </SpotlightCard>
   );
 }
 
 function Small({ p }: { p: Project }) {
   const related = experience.find((e) => e.projectId === p.id);
   return (
-    <article id={`project-${p.id}`} className="mt-4 grid gap-x-10 rounded-3xl border border-dashed border-rule p-6 md:grid-cols-[1fr_1.6fr]">
+    <article id={`project-${p.id}`} data-area={p.area} className="mt-4 grid gap-x-10 rounded-3xl border border-dashed border-rule p-6 md:grid-cols-[1fr_1.6fr]">
       <div>
         <p className="text-sm text-muted">{p.tagline}</p>
         <h3 className="mt-1 text-xl font-semibold tracking-tight">{p.title}</h3>

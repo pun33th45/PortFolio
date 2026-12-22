@@ -1,5 +1,11 @@
 import { profile, socials } from "@/data/site";
+import MagnetJs from "./reactbits/Magnet";
+import { loose } from "./reactbits/loose";
 import StaticNetwork from "./StaticNetwork";
+
+const Magnet = loose(MagnetJs);
+// A small pull: the buttons drift at most 8px toward the pointer (off for touch and reduced motion).
+const pull = { padding: 40, magnetStrength: 5, maxOffset: 8 };
 
 /** Sets profile.positioningAccent (one word) in Instrument Serif italic. */
 function Positioning() {
@@ -39,12 +45,16 @@ export default function Hero() {
         </p>
 
         <div className="hero-rest mt-8 flex flex-wrap gap-3" style={d(180)}>
-          <a href="#work" className="rounded-full bg-accent px-6 py-3 font-medium text-on-accent transition hover:shadow-glow">
-            View work
-          </a>
-          <a href={profile.resume} className="rounded-full border border-rule bg-paper/60 px-6 py-3 font-medium transition hover:border-fg/50">
-            Resume (PDF)
-          </a>
+          <Magnet {...pull}>
+            <a href="#work" className="block rounded-full bg-accent px-6 py-3 font-medium text-on-accent transition hover:shadow-glow">
+              View work
+            </a>
+          </Magnet>
+          <Magnet {...pull}>
+            <a href={profile.resume} className="block rounded-full border border-rule bg-paper/60 px-6 py-3 font-medium transition hover:border-fg/50">
+              Resume (PDF)
+            </a>
+          </Magnet>
         </div>
 
         <ul className="hero-rest mt-8 flex gap-6 text-sm text-muted" style={d(240)}>
