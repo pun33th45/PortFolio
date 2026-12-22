@@ -35,7 +35,7 @@ export default function Hero() {
     // #hero-sky must stay outside the isolated wrapper: during the intro it rises above the loading screen
     // (globals.css), which a stacking context would prevent. Earlier in the DOM, so the hero paints over it after.
     <div className="relative">
-      <div id="hero-sky" aria-hidden="true" className="pointer-events-none absolute inset-0" />
+      <div id="hero-sky" aria-hidden="true" className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_75%,transparent)]" />
       <div className="relative isolate overflow-hidden">
         <div className="aura" aria-hidden="true"><span /></div>
         <section id="top" className="relative mx-auto flex min-h-[100svh] max-w-page flex-col justify-center px-5 pb-12 pt-20 sm:px-8">
