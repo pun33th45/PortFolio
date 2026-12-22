@@ -3,7 +3,6 @@ import Hero from "@/components/Hero";
 import Work from "@/components/Work";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
-import ChatLauncher from "@/components/ChatLauncher";
 import IntroGate from "@/components/intro/IntroGate";
 import IntroCover from "@/components/intro/IntroCover";
 import { introRun, introScript } from "@/components/intro/introScript";
@@ -29,7 +28,6 @@ export default function Home() {
         <Experience />
       </main>
       <Contact />
-      <ChatLauncher />
     </>
   );
 }
