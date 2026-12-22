@@ -89,9 +89,7 @@ html[data-intro="play"] :is(#intro-cover, #intro-bg) { animation: cover-out 0.3s
    then drops back into the hero as its background. One Galaxy, never remounted, so the stars do not jump. */
 html[data-intro="play"] #hero-sky,
 html[data-intro="run"] #hero-sky,
-html[data-intro="reveal"] #hero-sky { position: fixed; inset: 0; width: auto; z-index: 54; }
-/* #hero-sky is full-bleed (100vw); clip the few px of scrollbar overhang. */
-main { overflow-x: clip; }
+html[data-intro="reveal"] #hero-sky { position: fixed; z-index: 54; }
 @keyframes cover-out { to { opacity: 0; visibility: hidden; } }
 html[data-intro="reveal"] #intro-cover { pointer-events: none; }
 
