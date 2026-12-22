@@ -15,7 +15,7 @@
     "@hugeicons/react": "^1.1.11",
     "lucide-react": "^0.419.0",
     "motion": "^15.0.3",
-    "next": "15.3.9",
+    "next": "15.5.31",
     "react": "^18",
     "react-dom": "^18"
   },
@@ -25,7 +25,7 @@
     "@types/react-dom": "^18",
     "autoprefixer": "^10.0.1",
     "eslint": "^8",
-    "eslint-config-next": "^15.2.0",
+    "eslint-config-next": "^15.5.31",
     "gh-pages": "^6.3.0",
     "postcss": "^8",
     "simple-icons": "^16.41.0",
