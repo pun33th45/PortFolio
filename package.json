@@ -11,7 +11,6 @@
     "deploy": "gh-pages -d out"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.24.0",
     "@hugeicons/core-free-icons": "^4.5.1",
     "@hugeicons/react": "^1.1.11",
     "lucide-react": "^0.419.0",

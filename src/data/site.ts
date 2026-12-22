@@ -1,5 +1,5 @@
 // The single source of truth for all site content.
-// Edit this file only; components just render it. The chat's knowledge base is built from it too.
+// Edit this file only; components just render it.
 // Search for "TODO(puneeth)" to find facts that still need confirming.
 
 export const profile = {

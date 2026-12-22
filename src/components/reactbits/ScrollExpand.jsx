@@ -1,4 +1,4 @@
-// React Bits ScrollExpand (JS + CSS). Local edit: a `children`-free `mediaNode` prop renders custom content (e.g. a canvas) in the frame.
+// React Bits ScrollExpand (JS + CSS). Local edits: a `mediaNode` prop renders custom content (e.g. a canvas) in the frame; the upstream <img> branch has its lint rule silenced (this site only passes mediaNode).
 'use client';
 
 import { useCallback, useEffect, useRef } from 'react';
@@ -203,6 +203,7 @@ const ScrollExpand = ({
         playsInline
       />
     ) : (
+      // eslint-disable-next-line @next/next/no-img-element
       <img ref={mediaRef} className="scroll-expand__media" src={src} alt={alt} draggable={false} />
     );
 
