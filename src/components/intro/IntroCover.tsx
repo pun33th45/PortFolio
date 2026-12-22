@@ -9,8 +9,10 @@ import { FRAGMENTS } from "./fragments";
 export default function IntroCover() {
   return (
     <>
-      <div id="intro-cover" className="fixed inset-0 z-[55] bg-paper">
-        <div id="intro-sky" className="absolute inset-0" aria-hidden="true" />
+      {/* The opaque backdrop sits under the hero's star field (z-54, see globals.css), the fragments above it.
+          At reveal only the backdrop and fragments fade, so the stars carry on into the hero. */}
+      <div id="intro-bg" className="fixed inset-0 z-[53] bg-paper" />
+      <div id="intro-cover" className="fixed inset-0 z-[55]">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
           {FRAGMENTS.map((f) => {
             const decoy = f.letter === undefined;

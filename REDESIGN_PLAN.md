@@ -128,3 +128,4 @@ Projects are a numbered index (01–06) with a hover preview on desktop and tap-
 - TechText `sweep={false}`: the name effect runs only under the cursor.
 - Work reel: ChronoLegal video removed; ScrollExpand (local `mediaNode` edit) now grows a cyan React Bits LineSpiral (lazy, 7.8 kB gz) and the overlay lists the six projects with a link to the index.
 - Skills: the SourceStack card floats under the clicked chip (absolute, z-30) instead of adding height below the rows.
+- Galaxy stars now outlive the intro: one instance in #hero-sky, pinned full-screen (z-54) between the intro backdrop and fragments, then the hero background behind the Orb. Desktop-only gate unchanged; pauses off-screen.

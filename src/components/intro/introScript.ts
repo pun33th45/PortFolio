@@ -112,6 +112,8 @@ function runIntro() {
       at(morph + 280, () => {
         html.dataset.intro = "reveal";
         play(cover, [{ opacity: 1 }, { opacity: 0 }], { duration: 320 });
+        const bg = document.getElementById("intro-bg");
+        if (bg) play(bg, [{ opacity: 1 }, { opacity: 0 }], { duration: 320 });
         play(cite, [{ opacity: 1 }, { opacity: 0 }], { duration: 220 });
       });
       at(morph + 600, finish);

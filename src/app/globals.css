@@ -79,12 +79,19 @@ html:has(dialog[open]) {
    reveal  → the name morphs onto the real h1; the rest of the hero slides up
    done / skip → normal page
    reduced → prefers-reduced-motion: no intro, a 300 ms fade of the hero        */
-#intro-cover { display: none; }
-html[data-intro="play"] #intro-cover,
-html[data-intro="run"] #intro-cover,
-html[data-intro="reveal"] #intro-cover { display: block; }
+#intro-cover, #intro-bg { display: none; }
+html[data-intro="play"] :is(#intro-cover, #intro-bg),
+html[data-intro="run"] :is(#intro-cover, #intro-bg),
+html[data-intro="reveal"] :is(#intro-cover, #intro-bg) { display: block; }
 /* Failsafe: if the intro script never arrives, the cover lifts itself. Only before the intro starts. */
-html[data-intro="play"] #intro-cover { animation: cover-out 0.3s ease 4s forwards; }
+html[data-intro="play"] :is(#intro-cover, #intro-bg) { animation: cover-out 0.3s ease 4s forwards; }
+/* The hero star field (IntroGate) is pinned full-screen between the backdrop and the fragments during the intro,
+   then drops back into the hero as its background. One Galaxy, never remounted, so the stars do not jump. */
+html[data-intro="play"] #hero-sky,
+html[data-intro="run"] #hero-sky,
+html[data-intro="reveal"] #hero-sky { position: fixed; inset: 0; width: auto; z-index: 54; }
+/* #hero-sky is full-bleed (100vw); clip the few px of scrollbar overhang. */
+main { overflow-x: clip; }
 @keyframes cover-out { to { opacity: 0; visibility: hidden; } }
 html[data-intro="reveal"] #intro-cover { pointer-events: none; }
 

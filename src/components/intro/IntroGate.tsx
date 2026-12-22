@@ -1,6 +1,7 @@
 "use client";
-// Adds the Galaxy star field behind the intro, on capable desktops only, and removes it when the intro ends.
-// The intro itself is plain inline JS (introScript.ts) and does not wait for this.
+// The Galaxy star field: behind the intro's fragments, then carried on as the hero's background (the same
+// instance, moved by CSS only; see #hero-sky in globals.css). Capable desktops only. The intro itself is plain
+// inline JS (introScript.ts) and does not wait for this. Galaxy pauses itself when scrolled off-screen.
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -23,19 +24,11 @@ export default function IntroGate() {
   const [sky, setSky] = useState<{ el: HTMLElement; colors: string[] } | null>(null);
 
   useEffect(() => {
-    const html = document.documentElement;
-    const el = document.getElementById("intro-sky");
-    if (!el || !["play", "run"].includes(html.dataset.intro ?? "") || !canAffordGalaxy()) return;
-    const cs = getComputedStyle(html);
+    const el = document.getElementById("hero-sky");
+    if (!el || !canAffordGalaxy()) return;
+    const cs = getComputedStyle(document.documentElement);
     const color = (v: string) => `rgb(${cs.getPropertyValue(v).trim().replace(/ /g, ",")})`;
     setSky({ el, colors: [color("--c-accent"), color("--c-fg")] });
-    const off = () => setSky(null);
-    addEventListener("intro:done", off);
-    addEventListener("intro:skip", off);
-    return () => {
-      removeEventListener("intro:done", off);
-      removeEventListener("intro:skip", off);
-    };
   }, []);
 
   if (!sky) return null;

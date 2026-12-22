@@ -33,6 +33,7 @@ export default function Hero() {
     <div className="relative isolate overflow-hidden">
       <div className="aura" aria-hidden="true"><span /></div>
       <section id="top" className="relative mx-auto flex min-h-[100svh] max-w-page flex-col justify-center px-5 pb-12 pt-20 sm:px-8">
+        <div id="hero-sky" aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-[calc(50%-50vw)] -z-20 w-screen" />
         <HeroArt className="hero-rest pointer-events-none absolute right-0 top-1/2 -z-10 aspect-square w-[85%] max-w-[560px] -translate-y-1/2 opacity-25 lg:right-8 lg:w-[45%] lg:opacity-100" style={d(200)} />
 
         <p className="hero-rest flex w-fit items-center gap-2 rounded-full border border-rule bg-paper/70 px-3 py-1 text-sm text-muted shadow-soft" style={d(0)}>
