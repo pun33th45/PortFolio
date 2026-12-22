@@ -36,7 +36,8 @@ Target height is about 4–5 desktop screens, down from roughly 12+ (I'll measur
 - Skills grid and its counters (replaced by project tags and the Toolbox row)
 - Globe3D, the typewriter, the code-snippet cards, and the 22+/20+ stats (no outcome stats exist yet, so none are shown)
 - Unused components and the `.py` patch scripts listed above
-- Deps: `three`, `@react-three/fiber`, `@react-three/drei`, `@tsparticles/*`, `react-type-animation`, `gh-pages`
+- Deps: `three`, `@react-three/fiber`, `@react-three/drei`, `@tsparticles/*`, `react-type-animation`, `clsx`, `tailwind-merge`
+- `gh-pages` dep + `deploy` script: **removed only after the Vercel deploy is confirmed working** (your call)
 
 ## Merge
 - **AI-Based Code Editor + CodePilotAI** become one archive entry, "CodePilotAI", with both repos linked. TODO(puneeth): confirm they really are the same project.
@@ -57,7 +58,8 @@ Each card shows problem → approach → result → stack → links. Every resul
 - **Ask-my-portfolio chat**
   - `app/api/chat/route.ts`, Node runtime, `@anthropic-ai/sdk`, streaming, model `claude-haiku-5-5` (cheap and fast; switchable by env var).
   - Retrieval: chunk `site.ts` plus a `knowledge.md` (resume text), score chunks with BM25-style keyword matching in-process, and send the top-k chunks as context. The model must cite project ids, which render as chips. A corpus this small needs no vector DB or embeddings API. The "how this works" panel says that honestly.
-  - Rate limit: in-memory per IP (e.g. 10 req/min). Ceiling: per serverless instance; swap to Upstash if it gets abused.
+  - Limits: hard max message length (500 chars) and history length, per-IP rate limit (e.g. 10/min), plus a **daily request cap** (`CHAT_DAILY_CAP`). Ceiling: in-memory counters are per serverless instance; swap to Upstash if it gets abused.
+  - Model ID comes from `CHAT_MODEL` env var (default `claude-haiku-5-5`), never hardcoded in code paths.
   - With no key or an API error, the panel shows a friendly fallback message plus the email.
   - Lazy-loaded: the chat bundle loads only after the button is clicked.
 - **Neural-net hero**: plain Canvas 2D (no three.js). Layers of nodes, signal propagates toward the cursor, click runs an animated forward pass. Pauses via IntersectionObserver and `visibilitychange`. A static SVG frame is shown on mobile, with `prefers-reduced-motion`, or when `navigator.hardwareConcurrency <= 4`. Dynamically imported.
@@ -78,10 +80,12 @@ Near-black background with one subtle noise/grain texture and no grid, dots or g
 6. Motion + micro-interactions
 7. SEO assets, responsive pass (375/768/1280/1920), Lighthouse, README update
 
-## Facts I'm unsure about (will be TODO(puneeth) unless you answer now)
-- Graduation: currently "Final year B.Tech CS, Sreyas Institute". Have you graduated (2026)?
-- Terabeam: "QA Intern (Automation), Mar 2026 – Present". Still current? Converted to full-time?
-- Capstone: the code says "presented at college expo" in one place and "won my college capstone" in another. Which is true?
-- **Two different LinkedIn URLs** are in use (`puneeth-raj-774506211` vs `puneeth-raj-45682b434`). Which is correct?
-- Production domain: `puneeth-dev.vercel.app`?
-- Availability line: what should it say (e.g. "Open to AI/ML engineering roles — available now")?
+## Facts (answered 2026-12-22)
+- Graduation: final year, graduating May 2027.
+- Terabeam: still current.
+- LinkedIn: https://www.linkedin.com/in/puneeth-raj-45682b434/
+- Availability: left blank, so the example line is used as a placeholder with `TODO(puneeth)` in `src/data/site.ts`.
+- Still open (TODO(puneeth)): capstone won vs presented, production domain.
+
+## Progress
+- [x] Phase 1: repo + branch, data file, deletions, new layout/nav/hero/sections. Desktop height 11.2 → 4.6 screens; `/` first-load JS 168 → 103 kB.

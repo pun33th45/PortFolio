@@ -1,33 +1,22 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       fontFamily: {
-        display: ["Space Grotesk", "sans-serif"],
-        mono:    ["JetBrains Mono", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
-        brand: {
-          blue:   "#2563EB",
-          cyan:   "#06B6D4",
-          purple: "#8B5CF6",
-          green:  "#10B981",
-        },
-        bg: {
-          base: "#07070A",
-          card: "rgba(255,255,255,0.035)",
-          border: "rgba(255,255,255,0.08)",
-        },
+        ink: "#0B0F14",
+        surface: "#121821",
+        rule: "#1E2733",
+        fg: "#E7ECF2",
+        muted: "#8B98A7",
+        accent: "#22D3EE",
       },
-      backgroundImage: {
-        "cyber-grid": "linear-gradient(rgba(6,182,212,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,0.04) 1px, transparent 1px)",
-      },
+      maxWidth: { page: "72rem" },
     },
   },
   plugins: [],
