@@ -116,3 +116,10 @@ Projects are a numbered index (01–06) with a hover preview on desktop and tap-
 - Neural network canvas and SVG deleted.
 - Skills: two CSS logo loops; logo paths generated into src/data/logos.ts by `node scripts/gen-logos.mjs` (simple-icons is a devDependency) and lazy-loaded (~20 kB gzip).
 - Page height: 2956px at 1280, 3509px at 375.
+
+## Round: TechText name, ShinyText links, SourceStack skills, ScrollExpand reel
+- Hero name: React Bits TechText (HeroName.tsx), swapped in after the intro; the h1 keeps the text for screen readers.
+- Contact: GitHub and LinkedIn labels use ShinyText.
+- Skills: clicking/tapping a chip opens SourceStack (SkillStack.tsx, lazy with motion + hugeicons): what the tool is (src/data/skillInfo.ts) and the projects that use it.
+- Work opens with ScrollExpand (WorkReel.tsx) over a 10 s ChronoLegal clip (public/work, from the cropped demo; no taskbar frames). Skipped under reduced motion. Adds ~2 screens of scroll.
+- Page height: 4732px at 1280, 5604px at 375.

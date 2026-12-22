@@ -151,3 +151,10 @@ html[data-intro="run"] .hero-rest { transform: translateY(18px); transition: non
 .check-draw { stroke-dasharray: 30; stroke-dashoffset: 30; animation: check-draw 0.5s ease-out 0.15s forwards; }
 @keyframes check-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .check-draw { animation: none; stroke-dashoffset: 0; } }
+
+/* Work reel (ScrollExpand): the clip is 2.3:1, so phones letterbox it instead of cropping the UI away. */
+.work-reel--narrow .scroll-expand__media { object-fit: contain; }
+.work-reel .scroll-expand__stage { background: rgb(var(--c-paper)); }
+/* The clip is a light UI: dim it so the white title and the details stay readable over it. */
+.work-reel .scroll-expand__media { filter: brightness(0.55); }
+.work-reel--narrow .scroll-expand__overlay { justify-content: flex-end; padding-bottom: 14%; }

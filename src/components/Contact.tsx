@@ -1,6 +1,11 @@
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { profile, socials } from "@/data/site";
 import ContactForm from "./ContactForm";
+import { theme } from "@/data/themes";
+import ShinyTextJs from "./reactbits/ShinyText";
+import { loose } from "./reactbits/loose";
+
+const ShinyText = loose(ShinyTextJs);
 
 const icons: Record<string, typeof Mail> = { GitHub: Github, LinkedIn: Linkedin };
 // "github.com/pun3…" style label from a profile URL.
@@ -33,7 +38,10 @@ export default function Contact() {
                   <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={card}>
                     <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
                     <span className="min-w-0 flex-1">
-                      <span className="block font-medium">{label}</span>
+                      <span className="block font-medium">
+                        {/* GitHub and LinkedIn get a cyan sheen every few seconds (React Bits ShinyText; static under reduced motion). */}
+                        {external ? <ShinyText text={label} color={theme.fg} shineColor={theme.accent} speed={2.4} delay={2.5} /> : label}
+                      </span>
                       <span className="block truncate text-sm text-muted">{sub}</span>
                     </span>
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent motion-reduce:transition-none" />

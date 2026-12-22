@@ -1,6 +1,10 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { projects, skillRows } from "@/data/site";
+
+// The SourceStack (and motion with it) loads only when a chip is clicked or tapped.
+const SkillStack = dynamic(() => import("./SkillStack"), { ssr: false });
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -30,7 +34,8 @@ function Logo({ skill, logos }: { skill: string; logos: Record<string, string> |
 
 /**
  * Skills as two logo rows scrolling in opposite directions (CSS only, see .loop in globals.css).
- * Hovering, focusing or tapping a chip highlights the project rows that use it (data-lit).
+ * Hovering, focusing or tapping a chip highlights the project rows that use it (data-lit); clicking or tapping
+ * one also opens a SourceStack with what the tool is and the projects that use it.
  */
 export default function Skills() {
   const [hovered, setHovered] = useState<string | null>(null);
@@ -97,6 +102,11 @@ export default function Skills() {
         ))}
       </div>
 
+      {pinned && (
+        <div className="mt-4">
+          <SkillStack key={pinned} skill={pinned} uses={usedIn(pinned)} logo={logos?.[pinned]} onClose={() => setPinned(null)} />
+        </div>
+      )}
     </section>
   );
 }

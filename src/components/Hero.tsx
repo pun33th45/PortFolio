@@ -2,6 +2,7 @@ import { profile, socials } from "@/data/site";
 import MagnetJs from "./reactbits/Magnet";
 import { loose } from "./reactbits/loose";
 import HeroArt from "./HeroArt";
+import HeroName from "./HeroName";
 
 const Magnet = loose(MagnetJs);
 // A small pull: the buttons drift at most 8px toward the pointer (off for touch and reduced motion).
@@ -39,9 +40,7 @@ export default function Hero() {
           {profile.availability}
         </p>
 
-        <h1 id="hero-name" className="mt-6 whitespace-nowrap text-[clamp(3rem,15vw,3.75rem)] font-semibold leading-[0.95] tracking-tight sm:text-8xl">
-          {profile.name}
-        </h1>
+        <HeroName name={profile.name} className="mt-6 whitespace-nowrap text-[clamp(3rem,15vw,3.75rem)] font-semibold leading-[0.95] tracking-tight sm:text-8xl" />
 
         <p className="hero-rest mt-6 max-w-xl text-xl leading-snug text-fg/90 sm:text-2xl" style={d(60)}><Positioning /></p>
         <p className="hero-rest mt-3 max-w-xl text-muted" style={d(120)}>
