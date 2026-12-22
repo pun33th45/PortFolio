@@ -1,229 +1,122 @@
 "use client";
-import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import { projects, skillRows } from "@/data/site";
 
-interface Tech {
-  name:  string;
-  badge: string;
-  color: string;
-  bg:    string;
+// The SourceStack (and motion with it) loads only when a chip is clicked or tapped.
+const SkillStack = dynamic(() => import("./SkillStack"), { ssr: false });
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const num = (i: number) => String(i + 1).padStart(2, "0");
+
+/** Projects whose stack names this skill as a whole word ("Java" matches "Java 17", not "JavaScript"). */
+function usedIn(skill: string) {
+  const re = new RegExp(`(^|[^\\w])${escape(skill)}(?![\\w])`, "i");
+  return projects.flatMap((p, i) => (p.stack.some((s) => re.test(s)) ? [{ p, n: num(i) }] : []));
 }
 
-interface Category {
-  label: string;
-  emoji: string;
-  color: string;
-  techs: Tech[];
-}
-
-const CATEGORIES: Category[] = [
-  {
-    label: "Programming",
-    emoji: "⌨️",
-    color: "#06B6D4",
-    techs: [
-      { name:"Python",     badge:"Py",   color:"#06B6D4", bg:"rgba(6,182,212,0.12)"   },
-      { name:"Java",       badge:"☕",   color:"#F59E0B", bg:"rgba(245,158,11,0.12)"  },
-      { name:"C",          badge:"C",    color:"#3B82F6", bg:"rgba(59,130,246,0.12)"  },
-      { name:"JavaScript", badge:"JS",   color:"#EAB308", bg:"rgba(234,179,8,0.12)"   },
-      { name:"TypeScript", badge:"TS",   color:"#3B82F6", bg:"rgba(59,130,246,0.14)"  },
-    ],
-  },
-  {
-    label: "AI / Machine Learning",
-    emoji: "🧠",
-    color: "#8B5CF6",
-    techs: [
-      { name:"TensorFlow", badge:"TF",  color:"#FF6F00", bg:"rgba(255,111,0,0.12)"  },
-      { name:"Keras",      badge:"K",   color:"#D00000", bg:"rgba(208,0,0,0.12)"    },
-      { name:"NLP",        badge:"NL",  color:"#8B5CF6", bg:"rgba(139,92,246,0.12)" },
-      { name:"OpenCV",     badge:"CV",  color:"#5C9EBD", bg:"rgba(92,158,189,0.14)" },
-      { name:"Scikit",     badge:"SK",  color:"#F97316", bg:"rgba(249,115,22,0.12)" },
-      { name:"PyTorch",    badge:"PT",  color:"#EE4C2C", bg:"rgba(238,76,44,0.12)"  },
-    ],
-  },
-  {
-    label: "Web Development",
-    emoji: "🌐",
-    color: "#3B82F6",
-    techs: [
-      { name:"React",      badge:"⚛",   color:"#61DAFB", bg:"rgba(97,218,251,0.10)" },
-      { name:"Node.js",    badge:"N",   color:"#86CC16", bg:"rgba(134,204,22,0.12)" },
-      { name:"HTML",       badge:"</>", color:"#E34F26", bg:"rgba(227,79,38,0.12)"  },
-      { name:"CSS",        badge:"✦",   color:"#1572B6", bg:"rgba(21,114,182,0.12)" },
-      { name:"Flask",      badge:"Fl",  color:"#06B6D4", bg:"rgba(6,182,212,0.10)"  },
-      { name:"FastAPI",    badge:"FA",  color:"#009688", bg:"rgba(0,150,136,0.12)"  },
-    ],
-  },
-  {
-    label: "Tools & Design",
-    emoji: "🛠",
-    color: "#10B981",
-    techs: [
-      { name:"GitHub",     badge:"⊕",   color:"#E2E8F0", bg:"rgba(226,232,240,0.08)" },
-      { name:"VS Code",    badge:"{ }",  color:"#007ACC", bg:"rgba(0,122,204,0.12)"   },
-      { name:"Figma",      badge:"F",   color:"#A259FF", bg:"rgba(162,89,255,0.12)"  },
-      { name:"Docker",     badge:"🐳",  color:"#2496ED", bg:"rgba(36,150,237,0.12)"  },
-      { name:"Linux",      badge:"🐧",  color:"#FCC624", bg:"rgba(252,198,36,0.10)"  },
-      { name:"Selenium",   badge:"Se",  color:"#43B02A", bg:"rgba(67,176,42,0.12)"   },
-    ],
-  },
-];
-
-function TechCard({ tech, delay }: { tech: Tech; delay: number }) {
-  const [hov, setHov] = useState(false);
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.35, delay }}
-      whileHover={{ y: -4, scale: 1.03 }}
-      onHoverStart={() => setHov(true)}
-      onHoverEnd={() => setHov(false)}
-      className="relative glass rounded-xl border p-3 flex items-center gap-3 cursor-default overflow-hidden"
-      style={{
-        borderColor: hov ? `${tech.color}45` : "rgba(255,255,255,0.08)",
-        boxShadow: hov
-          ? `0 0 0 1px ${tech.color}30, 0 8px 24px ${tech.color}15`
-          : "none",
-        background: hov ? `${tech.color}0A` : "rgba(255,255,255,0.04)",
-        transition: "all 0.2s ease",
-      }}
-    >
-      {/* Top accent */}
-      <div
-        style={{
-          position: "absolute", top: 0, left: "15%", right: "15%", height: "1px",
-          background: hov
-            ? `linear-gradient(90deg, transparent, ${tech.color}80, transparent)`
-            : "transparent",
-          transition: "background 0.3s ease",
-        }}
-      />
-
-      {/* Badge */}
-      <div style={{
-        animation: `badge-pulse 3s ease-in-out infinite`,
-        animationDelay: `${delay * 2.5}s`,
-        borderRadius: "10px",
-      }}>
-        <motion.div
-          animate={hov ? { scale: 1.1, rotate: [0, -3, 3, 0] } : { scale: 1, rotate: 0 }}
-          transition={{ duration: 0.3 }}
-          className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold font-mono flex-shrink-0"
-          style={{
-            background: tech.bg,
-            color: tech.color,
-            border: `1px solid ${tech.color}${hov ? "50" : "25"}`,
-            boxShadow: hov ? `0 0 10px ${tech.color}30` : "none",
-            transition: "border-color .2s, box-shadow .2s",
-            "--badge-glow": `0 0 10px ${tech.color}50`,
-          } as React.CSSProperties}
-        >
-          {tech.badge}
-        </motion.div>
-      </div>
-
-      {/* Name */}
-      <span
-        className="text-sm font-semibold"
-        style={{ color: hov ? "#f1f5f9" : "rgba(255,255,255,0.75)", transition: "color .2s" }}
-      >
-        {tech.name}
+// Logo paths (src/data/logos.ts, ~20 kB gzip) load after the page is interactive; until then the slot stays empty.
+function Logo({ skill, logos }: { skill: string; logos: Record<string, string> | null }) {
+  if (!logos) return <span aria-hidden="true" className="h-4 w-4" />;
+  const path = logos[skill];
+  if (!path)
+    return (
+      <span aria-hidden="true" className="grid h-4 w-4 place-items-center rounded-sm border border-current text-[9px] font-semibold leading-none">
+        {skill[0]}
       </span>
-    </motion.div>
+    );
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+      <path d={path} />
+    </svg>
   );
 }
 
+/**
+ * Skills as two logo rows scrolling in opposite directions (CSS only, see .loop in globals.css).
+ * Hovering, focusing or tapping a chip highlights the project rows that use it (data-lit); clicking or tapping
+ * one also opens a SourceStack with what the tool is and the projects that use it.
+ */
 export default function Skills() {
-  const ref    = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [pinned, setPinned] = useState<string | null>(null);
+  // Where the card floats: just under the clicked chip, kept inside the section. The loop pauses while a chip is pressed.
+  const [anchor, setAnchor] = useState({ left: 0, top: 0, width: 380 });
+  const section = useRef<HTMLElement>(null);
+  const [logos, setLogos] = useState<Record<string, string> | null>(null);
+  const active = hovered ?? pinned;
+
+  useEffect(() => {
+    import("@/data/logos").then((m) => setLogos(m.logos));
+  }, []);
+
+  useEffect(() => {
+    const ids = (active ? usedIn(active) : []).map(({ p }) => `project-${p.id}`);
+    document.querySelectorAll<HTMLElement>(".project-row").forEach((row) => row.toggleAttribute("data-lit", ids.includes(row.id)));
+    document.getElementById("work")?.toggleAttribute("data-skill", Boolean(active));
+  }, [active]);
+
+  // A render function, not a component: a component declared here would remount on every hover and lose focus.
+  // The second copy of each list exists only to close the loop, so it is hidden from assistive tech and the tab order.
+  const chipFor = (skill: string, copy: boolean) => (
+    <li key={skill}>
+      <button
+        type="button"
+        tabIndex={copy ? -1 : undefined}
+        aria-pressed={pinned === skill}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(skill)}
+        onPointerLeave={() => setHovered(null)}
+        onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHovered(skill)}
+        onBlur={() => setHovered(null)}
+        onClick={(e) => {
+          const sec = section.current!.getBoundingClientRect();
+          const chip = e.currentTarget.getBoundingClientRect();
+          const width = Math.min(380, sec.width - 16);
+          const left = Math.min(Math.max(chip.left - sec.left, 8), sec.width - width - 8);
+          setAnchor({ left, top: chip.bottom - sec.top + 8, width });
+          setPinned(pinned === skill ? null : skill);
+        }}
+        className={`flex items-center gap-2 whitespace-nowrap rounded-full border bg-surface px-3 py-1.5 text-sm transition duration-200 motion-reduce:transition-none ${
+          active === skill ? "scale-105 border-accent text-accent" : "border-rule text-fg/85 hover:scale-105 hover:border-accent hover:text-accent"
+        }`}
+      >
+        <Logo skill={skill} logos={logos} />
+        {skill}
+      </button>
+    </li>
+  );
 
   return (
-    <section id="skills" className="relative py-32 overflow-hidden">
-      <div className="absolute inset-0 cyber-grid opacity-60" />
+    <section ref={section} id="skills" className="relative mx-auto max-w-page px-5 py-10 sm:px-8">
+      <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Skills</h2>
 
-      <div className="max-w-6xl mx-auto px-6" ref={ref}>
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
+      <div className="mt-5 space-y-3">
+        {skillRows.map((row, r) => (
           <div
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border text-xs font-mono mb-5"
-            style={{ borderColor: "rgba(6,182,212,0.3)", color: "#06B6D4" }}
+            key={row.label}
+            role="group"
+            aria-label={row.label}
+            className="loop py-1"
+            data-dir={r % 2 ? "right" : "left"}
+            // About 2.4s per chip keeps both rows moving at a similar speed despite different lengths.
+            style={{ "--dur": `${row.skills.length * 2.4}s` } as React.CSSProperties}
           >
-            🛠 TECH STACK
+            <div className="loop-track">
+              {[false, true].map((copy) => (
+                <ul key={String(copy)} aria-hidden={copy || undefined} className={`loop-list flex gap-2.5 pr-2.5 ${copy ? "loop-copy" : ""}`}>
+                  {row.skills.map((s) => chipFor(s, copy))}
+                </ul>
+              ))}
+            </div>
           </div>
-          <h2 className="text-4xl md:text-5xl font-display font-black text-white mb-4">
-            Skills &amp; <span className="grad">Technologies</span>
-          </h2>
-          <p className="text-white/45 text-lg max-w-xl mx-auto">
-            Tools I use daily to design, build, and deploy intelligent systems.
-          </p>
-        </motion.div>
-
-        {/* Category sections */}
-        <div className="space-y-12">
-          {CATEGORIES.map((cat, ci) => (
-            <motion.div
-              key={cat.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: ci * 0.1 }}
-            >
-              {/* Category header */}
-              <div className="flex items-center gap-3 mb-6">
-                <motion.div
-                  whileHover={{ scale: 1.1, boxShadow: `0 0 16px ${cat.color}50` }}
-                  className="w-9 h-9 rounded-lg flex items-center justify-center text-base"
-                  style={{
-                    background: `${cat.color}18`,
-                    border: `1px solid ${cat.color}35`,
-                    transition: "all .25s",
-                  }}
-                >
-                  {cat.emoji}
-                </motion.div>
-                <h3 className="font-display font-bold text-white text-base">{cat.label}</h3>
-                <div className="flex-1 relative h-px overflow-visible">
-                  <div
-                    className="h-px w-full"
-                    style={{ background: `linear-gradient(90deg, ${cat.color}50, ${cat.color}10, transparent)` }}
-                  />
-                  {/* Shimmer dot */}
-                  <motion.div
-                    animate={{ x: ["0%", "100%"] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: "linear", delay: ci * 0.5 }}
-                    className="absolute top-1/2 -translate-y-1/2 w-6 h-px"
-                    style={{ background: `linear-gradient(90deg, transparent, ${cat.color}, transparent)` }}
-                  />
-                </div>
-                <span
-                  className="text-xs font-mono px-2 py-0.5 rounded-full"
-                  style={{ color: cat.color, background: `${cat.color}12`, border: `1px solid ${cat.color}25` }}
-                >
-                  {cat.techs.length} tools
-                </span>
-              </div>
-
-              {/* Tech cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                {cat.techs.map((tech, ti) => (
-                  <TechCard
-                    key={tech.name}
-                    tech={tech}
-                    delay={ci * 0.06 + ti * 0.05}
-                  />
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        ))}
       </div>
+
+      {pinned && (
+        <div className="absolute z-30" style={anchor}>
+          <SkillStack key={pinned} skill={pinned} uses={usedIn(pinned)} logo={logos?.[pinned]} onClose={() => setPinned(null)} />
+        </div>
+      )}
     </section>
   );
 }

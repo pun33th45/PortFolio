@@ -1,265 +1,168 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --blue:   #3B82F6;
-  --cyan:   #06B6D4;
-  --purple: #8B5CF6;
-  --green:  #10B981;
-  --bg:     #05050A;
+  color-scheme: dark;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background-color: var(--bg);
-  color: #f1f5f9;
-  font-family: "Inter", sans-serif;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+  @apply bg-paper text-fg font-sans antialiased;
+  font-optical-sizing: auto;
 }
 
-/* ── Custom cursor (pointer devices only) ── */
-@media (pointer: fine) {
-  *, *::before, *::after { cursor: none !important; }
-}
-
-/* ── Glass card ── */
-.glass {
-  background: rgba(255,255,255,0.04);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-/* ── Glass card — stronger variant ── */
-.glass-strong {
-  background: rgba(255,255,255,0.06);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-}
-
-/* ── Gradient text ── */
-.grad {
-  background: linear-gradient(135deg, var(--cyan) 0%, var(--blue) 50%, var(--purple) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 0 10px rgba(6,182,212,0.4)) drop-shadow(0 0 22px rgba(139,92,246,0.15));
-}
-.grad-cp {
-  background: linear-gradient(135deg, var(--cyan), var(--purple));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── Cyber grid bg ── */
-.cyber-grid {
-  background-image: linear-gradient(rgba(6,182,212,0.05) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(6,182,212,0.05) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-/* ── Scrollbar ── */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--cyan), var(--purple));
-  border-radius: 2px;
-}
-
-/* ── Glow pulse animation ── */
-@keyframes glow-pulse {
-  0%, 100% { opacity: 0.5; }
-  50%       { opacity: 1;   }
-}
-.glow-pulse { animation: glow-pulse 2.5s ease-in-out infinite; }
-
-/* ── Floating orb animation ── */
-@keyframes orb-float {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  50%       { transform: translateY(-18px) scale(1.03); }
-}
-
-/* ── Code snippet float animation ── */
-@keyframes code-float-a {
-  0%, 100% { transform: translateY(0px) rotate(-2deg); opacity: 0.7; }
-  50%       { transform: translateY(-14px) rotate(-1deg); opacity: 0.9; }
-}
-@keyframes code-float-b {
-  0%, 100% { transform: translateY(0px) rotate(2deg); opacity: 0.65; }
-  50%       { transform: translateY(-10px) rotate(1.5deg); opacity: 0.85; }
-}
-.code-float-a { animation: code-float-a 6s ease-in-out infinite; }
-.code-float-b { animation: code-float-b 8s ease-in-out infinite 1.5s; }
-
-/* ── Timeline node glow ── */
-@keyframes timeline-glow {
-  0%, 100% { box-shadow: 0 0 8px var(--glow-color, #06B6D4), 0 0 16px var(--glow-color, #06B6D4); }
-  50%       { box-shadow: 0 0 20px var(--glow-color, #06B6D4), 0 0 40px var(--glow-color, #06B6D4), 0 0 60px var(--glow-color, #06B6D426); }
-}
-
-/* ── Neon border glow ── */
-@keyframes neon-border {
-  0%, 100% { border-color: rgba(6,182,212,0.3); box-shadow: 0 0 8px rgba(6,182,212,0.2); }
-  50%       { border-color: rgba(6,182,212,0.7); box-shadow: 0 0 20px rgba(6,182,212,0.4), 0 0 40px rgba(6,182,212,0.1); }
-}
-
-/* ── Scan line effect ── */
-@keyframes scan-line {
-  0%   { transform: translateY(-100%); opacity: 0.5; }
-  100% { transform: translateY(100vh); opacity: 0; }
-}
-
-/* ── Gradient border shimmer ── */
-@keyframes border-shimmer {
-  0%   { background-position: 0% 50%;   }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%;   }
-}
-
-/* ── Neon text flicker ── */
-@keyframes neon-flicker {
-  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
-  20%, 24%, 55%                           { opacity: 0.5; }
-}
-
-/* ── Smooth scroll performance: promote animated elements to GPU layer ── */
-.motion-safe {
-  will-change: transform, opacity;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  transform: translateZ(0);
-}
-
-/* ── Reduce motion for accessibility ── */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration:   0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration:  0.01ms !important;
-  }
-}
-
-/* ── Mobile: disable heavy backdrop-filter on low-end devices ── */
-@media (max-width: 640px) {
-  .glass, .glass-strong {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-}
-
-/* ── Section connector line ── */
-.section-line {
-  position: absolute;
-  left: 50%;
-  width: 1px;
-  background: linear-gradient(to bottom, transparent, rgba(6,182,212,0.25), transparent);
-}
-
-/* ── Neon glow box ── */
-.neon-glow-cyan  { box-shadow: 0 0 20px rgba(6,182,212,0.35),  0 0 60px rgba(6,182,212,0.12);  }
-.neon-glow-blue  { box-shadow: 0 0 20px rgba(59,130,246,0.35), 0 0 60px rgba(59,130,246,0.12); }
-.neon-glow-purple { box-shadow: 0 0 20px rgba(139,92,246,0.35), 0 0 60px rgba(139,92,246,0.12); }
-
-/* ── Gradient border card ── */
-.grad-border {
-  position: relative;
-}
-.grad-border::before {
+/* Fine grain over everything, at low opacity. */
+body::before {
   content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero aura: one very faint cyan glow drifting slowly. A radial gradient, no filter: cheap to animate.
+   Its opacity is theme.auraAlpha, which scripts/check-contrast.mjs assumes. */
+.aura {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(6,182,212,0.4), rgba(59,130,246,0.2), rgba(139,92,246,0.4));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  z-index: -20;
   pointer-events: none;
 }
-
-/* ── Loading screen — CSS-driven (immune to React Strict Mode double-invoke) ── */
-@keyframes fade-out-load {
-  0%   { opacity: 1; pointer-events: all;  }
-  100% { opacity: 0; pointer-events: none; }
-}
-.loading-exit {
-  /* 2.3 s delay then 0.7 s fade → gone at 3 s */
-  animation: fade-out-load 0.7s ease 2.3s forwards;
-}
-@keyframes grow-bar {
-  from { width: 0%; }
-  to   { width: 100%; }
-}
-
-/* ── Cursor click ripple (U1) ── */
-@keyframes cursor-ripple {
-  from { width: 0;    height: 0;    opacity: 0.6; }
-  to   { width: 64px; height: 64px; opacity: 0;   }
-}
-
-/* ── Hero name shimmer scan (replaces glitch) ── */
-@keyframes hero-shimmer {
-  0%, 15% { background-position: -300% center; }
-  85%, 100% { background-position: 300% center; }
-}
-.hero-name-shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(255,255,255,0.92) 0%,
-    rgba(255,255,255,0.92) 36%,
-    rgba(6,182,212,1)      50%,
-    rgba(255,255,255,0.92) 64%,
-    rgba(255,255,255,0.92) 100%
-  );
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: hero-shimmer 4.5s ease-in-out infinite;
-  animation-delay: 1.8s;
-}
-
-@keyframes hero-grad-flow {
-  0%, 100% { background-position: 0% 50%; }
-  50%       { background-position: 100% 50%; }
-}
-.hero-name-raj {
-  background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 30%, #8B5CF6 65%, #06B6D4 100%);
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 0 28px rgba(6,182,212,0.35));
-  animation: hero-grad-flow 5s ease-in-out infinite;
-}
-
-/* ── Terminal cursor blink (U9) ── */
-@keyframes blink-cursor {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
-
-/* ── Skill badge pulse (U11) ── */
-@keyframes badge-pulse {
-  0%, 100% { box-shadow: none; }
-  50%       { box-shadow: var(--badge-glow, 0 0 10px rgba(6,182,212,0.4)); }
-}
-
-/* ── Quote section scan ── */
-.quote-scan::after {
-  content: "";
+.aura span {
   position: absolute;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(6,182,212,0.6), rgba(139,92,246,0.6), transparent);
-  animation: scan-line 4s linear infinite;
-  pointer-events: none;
+  top: -28vmax;
+  right: -14vmax;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  opacity: 0.1;
+  background: radial-gradient(closest-side, rgb(var(--c-accent)), transparent);
+  will-change: transform;
+  animation: drift 30s ease-in-out infinite alternate;
 }
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-8vmax, 6vmax, 0) scale(1.1); }
+}
+
+/* Keep anchor targets clear of the fixed nav (the pill ends ~68px down; this leaves room above the heading). */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Nav mark: the cyan dot pulses once on hover. */
+.brand-dot { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .brand:hover .brand-dot { animation: dot-pulse 0.6s ease-out; }
+}
+@keyframes dot-pulse { 40% { transform: scale(1.45); filter: drop-shadow(0 0 4px #22D3EE); } }
+
+/* No background scrolling behind an open case study. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--c-accent));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgb(var(--c-accent));
+  color: rgb(var(--c-onAccent));
+}
+
+/* ── Intro ──────────────────────────────────────────────────────────────
+   data-intro on <html> is set by an inline script before first paint:
+   play    → the server-rendered cover shows the fragments and Skip from the first frame
+   run     → the inline intro script (introScript.ts) animates the cover; the real hero sits underneath
+   reveal  → the name morphs onto the real h1; the rest of the hero slides up
+   done / skip → normal page
+   reduced → prefers-reduced-motion: no intro, a 300 ms fade of the hero        */
+#intro-cover, #intro-bg { display: none; }
+html[data-intro="play"] :is(#intro-cover, #intro-bg),
+html[data-intro="run"] :is(#intro-cover, #intro-bg),
+html[data-intro="reveal"] :is(#intro-cover, #intro-bg) { display: block; }
+/* Failsafe: if the intro script never arrives, the cover lifts itself. Only before the intro starts. */
+html[data-intro="play"] :is(#intro-cover, #intro-bg) { animation: cover-out 0.3s ease 4s forwards; }
+/* The hero star field (IntroGate) is pinned full-screen between the backdrop and the fragments during the intro,
+   then drops back into the hero as its background. One Galaxy, never remounted, so the stars do not jump. */
+html[data-intro="play"] #hero-sky,
+html[data-intro="run"] #hero-sky,
+html[data-intro="reveal"] #hero-sky { position: fixed; z-index: 54; mask-image: none; }
+@keyframes cover-out { to { opacity: 0; visibility: hidden; } }
+html[data-intro="reveal"] #intro-cover { pointer-events: none; }
+
+/* The assembling name. The real h1 stays painted under the opaque cover (so LCP is the first frame)
+   and is hidden only while the name glides onto it. */
+#intro-name { display: none; }
+html[data-intro="run"] #intro-name,
+html[data-intro="reveal"] #intro-name { display: block; }
+html[data-intro="reveal"] #hero-name { opacity: 0; }
+
+/* Transform only (no opacity), so text is never measured mid-fade: the cover fading away does the reveal. */
+.hero-rest { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d, 0ms); }
+html[data-intro="play"] .hero-rest,
+html[data-intro="run"] .hero-rest { transform: translateY(18px); transition: none; }
+
+@keyframes hero-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .aura span { animation-play-state: paused; }
+  /* The one motion kept: a short fade of the hero (id selector outranks the rule above). */
+  html[data-intro="reduced"] #top { animation: hero-fade 300ms ease-out !important; }
+}
+
+/* Project index: entrance (ProjectIndex sets data-reveal) and Skills highlighting (data-skill / data-lit). */
+.project-row { transition: opacity 0.25s ease; }
+.project-index[data-reveal="armed"] .project-row { opacity: 0; transform: translateY(14px); }
+.project-index[data-reveal="in"] .project-row {
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: calc(var(--i) * 70ms);
+}
+#work[data-skill] .project-row:not([data-lit]) { opacity: 0.35; }
+.project-row[data-lit] .row-name { color: rgb(var(--c-accent)); }
+.project-row[data-lit] .row-sweep { transform: scaleX(1); }
+
+/* Skills logo loop: each track holds its list twice, so sliding by -50% loops seamlessly.
+   Hover, a pinned chip or keyboard focus stops it; keyboard focus and reduced motion show a static wrapped grid. */
+.loop { overflow-x: clip; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.loop-track { display: flex; width: max-content; animation: loop var(--dur, 60s) linear infinite; }
+.loop[data-dir="right"] .loop-track { animation-direction: reverse; }
+.loop:hover .loop-track, .loop:has([aria-pressed="true"]) .loop-track { animation-play-state: paused; }
+@keyframes loop { to { transform: translateX(-50%); } }
+.loop:has(:focus-visible) { mask-image: none; }
+.loop:has(:focus-visible) .loop-track { animation: none; width: auto; }
+.loop:has(:focus-visible) .loop-list { flex-wrap: wrap; }
+.loop:has(:focus-visible) .loop-copy { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .loop { mask-image: none; }
+  .loop-track { animation: none; width: auto; }
+  .loop-list { flex-wrap: wrap; }
+  .loop-copy { display: none; }
+}
+
+/* Contact form: the check draws itself once the message is sent. */
+.check-draw { stroke-dasharray: 30; stroke-dashoffset: 30; animation: check-draw 0.5s ease-out 0.15s forwards; }
+@keyframes check-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .check-draw { animation: none; stroke-dashoffset: 0; } }
+
+/* Work reel (ScrollExpand): dark stage behind the LineSpiral frame. */
+.work-reel .scroll-expand__stage { background: rgb(var(--c-paper)); }

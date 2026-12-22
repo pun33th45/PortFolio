@@ -1,128 +1,60 @@
-"use client";
-import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { CheckCircle, Github, Linkedin, Mail, MessageSquare, Send } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { profile, socials } from "@/data/site";
+import ContactForm from "./ContactForm";
+import { theme } from "@/data/themes";
+import ShinyTextJs from "./reactbits/ShinyText";
+import { loose } from "./reactbits/loose";
 
-const SOCIALS = [
-  { icon:Mail,     label:"Email",    value:"puneethraaaj@gmail.com",        href:"mailto:puneethraaaj@gmail.com",                        color:"#06B6D4" },
-  { icon:Linkedin, label:"LinkedIn", value:"puneeth-raj-774506211",         href:"https://www.linkedin.com/in/puneeth-raj-774506211",    color:"#2563EB" },
-  { icon:Github,   label:"GitHub",   value:"pun33th45",                     href:"https://github.com/pun33th45",                         color:"#8B5CF6" },
-];
+const ShinyText = loose(ShinyTextJs);
 
+const icons: Record<string, typeof Mail> = { GitHub: Github, LinkedIn: Linkedin };
+// "github.com/pun3…" style label from a profile URL.
+const short = (href: string) => { const u = new URL(href); return (u.hostname.replace(/^www\./, "") + u.pathname).replace(/\/$/, ""); };
+
+const card =
+  "group flex items-center gap-4 rounded-xl border border-rule bg-surface px-5 py-4 transition-colors hover:border-accent focus-visible:border-accent";
+
+/** Contact and footer in one block: email and profile buttons beside the form on desktop, above it on mobile. */
 export default function Contact() {
-  const ref    = useRef(null);
-  const inView = useInView(ref, { once:true, margin:"-80px" });
-  const [form, setForm]     = useState({ name:"", email:"", message:"" });
-  const [sent, setSent]     = useState(false);
-  const [sending, setSending] = useState(false);
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSending(true);
-    try {
-      const res = await fetch("https://formspree.io/f/mkoyzkgb", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(form),
-      });
-      if (res.ok) {
-        setSent(true);
-        setForm({ name: "", email: "", message: "" });
-      }
-    } catch {
-      // silently allow retry
-    } finally {
-      setSending(false);
-    }
-  };
-
+  const links = [
+    { label: "Email", sub: profile.email, href: `mailto:${profile.email}`, Icon: Mail, external: false },
+    ...socials.map((s) => ({ label: s.label, sub: short(s.href), href: s.href, Icon: icons[s.label] ?? ArrowUpRight, external: true })),
+  ];
   return (
-    <section id="contact" className="relative py-32 overflow-hidden">
-      <div className="absolute inset-0 cyber-grid opacity-60" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full opacity-[0.04] blur-3xl"
-        style={{ background:"radial-gradient(circle, #06B6D4, transparent)" }} />
-
-      <div className="max-w-6xl mx-auto px-6" ref={ref}>
-        <motion.div initial={{ opacity:0, y:24 }} animate={inView?{opacity:1,y:0}:{}} transition={{ duration:.6 }}
-          className="text-center mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-brand-cyan/20 text-brand-cyan text-xs font-mono mb-5">
-            <MessageSquare size={11} /> CONTACT
+    <footer id="contact" className="border-t border-rule">
+      <div className="mx-auto max-w-page px-5 py-10 sm:px-8 md:py-14">
+        <h2 className="max-w-4xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          Building something with AI? Let&apos;s talk.
+        </h2>
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-12">
+          <div>
+            <p className="flex items-center gap-2 text-muted">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              {profile.availability}
+            </p>
+            <ul className="mt-5 grid gap-3">
+              {links.map(({ label, sub, href, Icon, external }) => (
+                <li key={label}>
+                  <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={card}>
+                    <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium">
+                        {/* GitHub and LinkedIn get a cyan sheen every few seconds (React Bits ShinyText; static under reduced motion). */}
+                        {external ? <ShinyText text={label} color={theme.fg} shineColor={theme.accent} speed={2.4} delay={2.5} /> : label}
+                      </span>
+                      <span className="block truncate text-sm text-muted">{sub}</span>
+                    </span>
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent motion-reduce:transition-none" />
+                    {external && <span className="sr-only"> (opens in a new tab)</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <h2 className="text-4xl md:text-5xl font-display font-black text-white mb-4">
-            Let&apos;s <span className="grad">Connect</span>
-          </h2>
-          <p className="text-white/45 text-lg max-w-xl mx-auto">
-            Have a project in mind or want to collaborate? I&apos;d love to hear from you.
-          </p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Form */}
-          <motion.div initial={{ opacity:0, x:-20 }} animate={inView?{opacity:1,x:0}:{}} transition={{ delay:.1 }}>
-            <div className="glass rounded-2xl border border-white/8 p-7">
-              {sent ? (
-                <div className="flex flex-col items-center justify-center py-12 gap-4">
-                  <CheckCircle size={48} className="text-brand-cyan" />
-                  <h3 className="text-xl font-bold text-white">Message Sent!</h3>
-                  <p className="text-white/50 text-center">Thanks for reaching out — I&apos;ll get back to you soon.</p>
-                  <button onClick={() => setSent(false)}
-                    className="mt-2 px-5 py-2 rounded-xl text-sm text-brand-cyan border border-brand-cyan/25 hover:bg-brand-cyan/10 transition-all">
-                    Send Another
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={submit} className="space-y-4">
-                  {[
-                    { key:"name",    label:"Name",    type:"text",  ph:"Your name"    },
-                    { key:"email",   label:"Email",   type:"email", ph:"your@email.com" },
-                  ].map(f => (
-                    <div key={f.key}>
-                      <label className="block text-xs text-white/45 font-mono mb-1.5">{f.label}</label>
-                      <input type={f.type} placeholder={f.ph} required
-                        value={(form as never)[f.key]} onChange={e => setForm(p => ({ ...p, [f.key]:e.target.value }))}
-                        className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/25 glass border border-white/8 focus:border-brand-cyan/40 focus:outline-none transition-all" />
-                    </div>
-                  ))}
-                  <div>
-                    <label className="block text-xs text-white/45 font-mono mb-1.5">Message</label>
-                    <textarea rows={4} placeholder="Tell me about your project..." required
-                      value={form.message} onChange={e => setForm(p => ({ ...p, message:e.target.value }))}
-                      className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/25 glass border border-white/8 focus:border-brand-cyan/40 focus:outline-none transition-all resize-none" />
-                  </div>
-                  <button type="submit" disabled={sending}
-                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm text-white transition-all duration-200 hover:scale-[1.02] disabled:opacity-60"
-                    style={{ background:"linear-gradient(135deg,#2563EB,#06B6D4)" }}>
-                    <Send size={15} />
-                    {sending ? "Sending…" : "Send Message"}
-                  </button>
-                </form>
-              )}
-            </div>
-          </motion.div>
-
-          {/* Links */}
-          <motion.div initial={{ opacity:0, x:20 }} animate={inView?{opacity:1,x:0}:{}} transition={{ delay:.2 }}
-            className="space-y-4">
-            {SOCIALS.map((s, i) => (
-              <motion.a key={s.label} href={s.href}
-                target={s.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
-                initial={{ opacity:0, y:12 }} animate={inView?{opacity:1,y:0}:{}} transition={{ delay:.3 + i * .07 }}
-                className="flex items-center gap-4 glass rounded-xl border border-white/8 p-5 hover:border-white/16 transition-all group"
-                onMouseEnter={e => (e.currentTarget.style.boxShadow = `0 0 0 1px ${s.color}22`)}
-                onMouseLeave={e => (e.currentTarget.style.boxShadow = "")}>
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background:`${s.color}15`, border:`1px solid ${s.color}22` }}>
-                  <s.icon size={18} style={{ color:s.color }} />
-                </div>
-                <div>
-                  <div className="text-xs text-white/35 font-mono mb-0.5">{s.label}</div>
-                  <div className="text-sm text-white font-medium group-hover:text-brand-cyan transition-colors">{s.value}</div>
-                </div>
-              </motion.a>
-            ))}
-          </motion.div>
+          <ContactForm />
         </div>
+        <p className="mt-10 text-xs text-muted">© {new Date().getFullYear()} {profile.name}</p>
       </div>
-    </section>
+    </footer>
   );
 }

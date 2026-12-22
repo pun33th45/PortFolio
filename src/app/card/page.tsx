@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import ProfilePhoto from "@/components/card/ProfilePhoto";
+import { theme } from "@/data/themes";
 import styles from "./card.module.css";
 
 const TITLE = "Puneeth Raj | Digital Business Card";
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090A",
+  themeColor: theme.paper,
   colorScheme: "dark",
 };
 
@@ -132,7 +133,7 @@ export default function CardPage() {
             Puneeth Raj<span className={styles.accent}>.</span>
           </h1>
           <p className={`${styles.title} ${styles.reveal}`} style={delay(160)}>
-            Aspiring Software Engineer
+            AI Engineer
           </p>
 
           <span aria-hidden="true" className={styles.rule} />

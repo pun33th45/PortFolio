@@ -1,57 +1,41 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { profile } from "@/data/site";
+import { theme, themeCss } from "@/data/themes";
 import "./globals.css";
 
+const sans = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const serif = Instrument_Serif({ subsets: ["latin"], variable: "--font-serif", weight: "400", style: "italic", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", weight: ["400", "500"], display: "swap" });
+
+const title = `${profile.name}, ${profile.role}`;
+
 export const metadata: Metadata = {
-  title: "Puneeth Raj | AI Engineer & ML Developer",
-  description:
-    "Puneeth Raj — AI & Machine Learning Engineer, Future Startup Founder. Building intelligent systems that learn, adapt, and transform how humans interact with technology.",
-  keywords: [
-    "Puneeth Raj",
-    "AI Engineer",
-    "Machine Learning",
-    "Deep Learning",
-    "NLP",
-    "Python",
-    "TensorFlow",
-    "React",
-    "Web Developer",
-    "Hyderabad",
-    "India",
-  ],
-  authors: [{ name: "Puneeth Raj" }],
-  creator: "Puneeth Raj",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://puneeth-dev.vercel.app",
-    title: "Puneeth Raj | AI Engineer & ML Developer",
-    description:
-      "Building intelligent systems that learn, adapt, and transform how humans interact with technology.",
-    siteName: "Puneeth Raj Portfolio",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Puneeth Raj | AI Engineer & ML Developer",
-    description: "Building intelligent systems at the frontier of AI and web.",
-  },
-  robots: {
-    index: true,
-    follow: true,
+  metadataBase: new URL(profile.siteUrl),
+  title,
+  description: `${profile.positioning} ${profile.availability}.`,
+  openGraph: { type: "website", url: "/", title, description: profile.positioning, siteName: profile.name },
+  twitter: { card: "summary_large_image", title, description: profile.positioning },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "32x32" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: theme.paper, colorScheme: "dark" };
+
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
+    // data-intro is set by an inline script before hydration.
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
       </head>
-      <body className="antialiased">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

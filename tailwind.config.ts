@@ -1,33 +1,35 @@
 import type { Config } from "tailwindcss";
 
+// Colours are CSS variables set from src/data/themes.ts.
+const c = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 const config: Config = {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
     extend: {
       fontFamily: {
-        display: ["Space Grotesk", "sans-serif"],
-        mono:    ["JetBrains Mono", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
-        brand: {
-          blue:   "#2563EB",
-          cyan:   "#06B6D4",
-          purple: "#8B5CF6",
-          green:  "#10B981",
-        },
-        bg: {
-          base: "#07070A",
-          card: "rgba(255,255,255,0.035)",
-          border: "rgba(255,255,255,0.08)",
-        },
+        paper: c("paper"),
+        surface: c("surface"),
+        rule: "var(--rule)", // white at 8%: a 1px border that reads on any dark surface
+        fg: c("fg"),
+        muted: c("muted"),
+        accent: c("accent"),
+        "on-accent": c("onAccent"),
       },
-      backgroundImage: {
-        "cyber-grid": "linear-gradient(rgba(6,182,212,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,0.04) 1px, transparent 1px)",
+      boxShadow: {
+        // Dark depth: a faint inner top highlight instead of drop shadows.
+        soft: "inset 0 1px 0 rgb(255 255 255 / 0.04)",
+        // Floating layers (dialog, chat) also need separation from the page.
+        lift: "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 24px 60px -24px rgb(0 0 0 / 0.8)",
+        // Glow is reserved for accent moments: the primary button hover and the [1] mark.
+        glow: "0 0 28px -6px rgb(var(--c-accent) / 0.6)",
       },
+      maxWidth: { page: "72rem" },
     },
   },
   plugins: [],
