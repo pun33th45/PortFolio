@@ -5,11 +5,13 @@
 export const profile = {
   name: "Puneeth Raj",
   role: "AI Engineer",
-  positioning: "I build production AI systems: retrieval (RAG), voice agents and computer vision.",
+  positioning: "I build AI systems that show their evidence: retrieval (RAG), voice agents and computer vision.",
   // One value drives every availability mention on the site.
   // TODO(puneeth): confirm wording.
   availability: "Open to full-time AI/ML and full-stack roles, available immediately",
   education: "B.Tech Computer Science (AI & ML specialization), Sreyas Institute. Final year, graduating May 2027",
+  // Shown as one line under Education. TODO(puneeth): add "won" or "presented at the college expo", whichever is true.
+  capstone: "Capstone: ParkMate, a peer-to-peer parking app",
   location: "Hyderabad, India",
   email: "puneethraaaj@gmail.com",
   resume: "/resume.pdf", // TODO(puneeth): make sure the PDF is current
@@ -19,7 +21,7 @@ export const profile = {
 
 export const socials = [
   { label: "GitHub", href: "https://github.com/pun33th45" },
-  // TODO(puneeth): confirm. You chose this URL, but your project READMEs use linkedin.com/in/puneeth-raj-774506211.
+  // TODO(puneeth): the handle you sent arrived blank. This is the earlier answer; your READMEs use puneeth-raj-774506211.
   { label: "LinkedIn", href: "https://www.linkedin.com/in/puneeth-raj-45682b434/" },
 ];
 
@@ -39,6 +41,8 @@ export interface Project {
   pipeline: string[];
   /** Extra approach details that don't fit in a pipeline step. */
   notes?: string[];
+  /** The one result shown on the compact (mobile) card. */
+  keyResult: string;
   /** Concrete outcomes. Only facts from the repo; never invent. */
   results?: string[];
   metrics?: Metric[];
@@ -46,6 +50,8 @@ export interface Project {
   stack: string[];
   links: { github: string; live?: string; video?: string; demo?: string };
   screenshots?: { src: string; alt: string }[];
+  /** Self-hosted demo video for the expanded view. */
+  media?: { src: string; poster: string; caption: string };
 }
 
 const gh = (repo: string) => `https://github.com/pun33th45/${repo}`;
@@ -54,6 +60,7 @@ const gh = (repo: string) => `https://github.com/pun33th45/${repo}`;
 export const projects: Project[] = [
   {
     id: "chronolegal",
+    keyResult: "Recall@10 of 0.643 with hybrid retrieval + reranking, vs 0.562 for BM25",
     title: "ChronoLegal",
     tagline: "AI legal research assistant",
     size: "featured",
@@ -85,9 +92,17 @@ export const projects: Project[] = [
       // TODO(puneeth): confirm the live site works end to end. On 2026-12-22 the homepage loaded (HTTP 200, title "ChronoLegal").
       live: "https://chronolegal.vercel.app",
     },
+    // Re-encoded from the repo's video (720p H.264). The Google account chooser (5.8–11.9 s) was cut out
+    // because it showed a third party's email address. TODO(puneeth): add captions (demo.vtt) if you have a transcript.
+    media: {
+      src: "/projects/chronolegal/demo.mp4",
+      poster: "/projects/chronolegal/demo-poster.jpg",
+      caption: "Demo: uploading a judgment, then asking questions with cited answers (3 min).",
+    },
   },
   {
     id: "voice-check-in",
+    keyResult: "127 automated tests; runs with zero API keys by default",
     title: "Voice Check-In",
     tagline: "AI voice agent for healthcare",
     size: "standard",
@@ -112,6 +127,7 @@ export const projects: Project[] = [
   },
   {
     id: "devinsight",
+    keyResult: "Dockerized backend with GitHub Actions CI",
     title: "DevInsight AI",
     tagline: "RAG developer assistant",
     size: "standard",
@@ -136,6 +152,7 @@ export const projects: Project[] = [
   },
   {
     id: "road-obstacles",
+    keyResult: "Detects 8 road-obstacle classes on images, video and live webcam/RTSP feeds",
     title: "Road Obstacle Detection",
     tagline: "YOLOv8 detection dashboard",
     size: "standard",
@@ -156,6 +173,7 @@ export const projects: Project[] = [
   },
   {
     id: "n8n-generator",
+    keyResult: "Generates a validated n8n workflow JSON, ready to import",
     title: "n8n Workflow Generator",
     tagline: "Plain English to importable automations",
     size: "standard",
@@ -173,6 +191,7 @@ export const projects: Project[] = [
   },
   {
     id: "selenium-framework",
+    keyResult: "Tests login, search, add-to-cart and checkout, with HTML reports and failure screenshots",
     title: "Selenium E-Commerce Test Framework",
     tagline: "QA automation",
     size: "small",
@@ -210,14 +229,6 @@ export const experience: TimelineItem[] = [
     title: "Web Development Intern",
     org: "Terabeam Proxim Wireless, Hyderabad",
     line: "Shipped React features with REST integrations in a product used by real customers.",
-  },
-  {
-    id: "capstone",
-    when: "2026", // TODO(puneeth): exact date
-    title: "Final-year capstone: ParkMate",
-    org: "Sreyas Institute",
-    // TODO(puneeth): did ParkMate win? The old site said both "won" and "presented". Only claim a win if true.
-    line: "Presented a working peer-to-peer parking platform with live booking, AI scoring and QR entry at the college project expo.",
   },
 ];
 

@@ -132,7 +132,7 @@ export default function CardPage() {
             Puneeth Raj<span className={styles.accent}>.</span>
           </h1>
           <p className={`${styles.title} ${styles.reveal}`} style={delay(160)}>
-            Aspiring Software Engineer
+            AI Engineer
           </p>
 
           <span aria-hidden="true" className={styles.rule} />

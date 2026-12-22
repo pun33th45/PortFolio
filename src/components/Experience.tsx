@@ -29,6 +29,7 @@ export default function Experience() {
           <div>
             <h3 className="font-semibold">Education</h3>
             <p className="mt-1 text-fg/85">{profile.education}</p>
+            <p className="mt-1 text-sm text-muted">{profile.capstone}</p>
           </div>
           <div>
             <h3 className="font-semibold">Certifications</h3>
