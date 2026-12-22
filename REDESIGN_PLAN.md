@@ -1,0 +1,87 @@
+# Redesign Plan
+
+## Current state (as found)
+
+- **Stack:** Next.js 15 (App Router), TypeScript, Tailwind 3.4, Framer Motion, three.js + R3F + drei, tsParticles, react-type-animation, lucide-react.
+- **Content:** hard-coded inside components (22 projects in `Projects.tsx`, a duplicate subset in `OrbitProjects.tsx`, experience and certs in `Experience.tsx`, socials repeated in Hero, Contact and `/card`).
+- **Deploy:** README says Vercel, but `package.json` has a `gh-pages -d out` script and `next.config.js` has no static export. GitHub Pages can't run a serverless chat route, so **this plan assumes Vercel**.
+- **Not a git repo yet.** Plan: `git init`, commit the current state on `main`, then branch `redesign`.
+- **Leftovers:** `patch_v4.py`, `patch_improvements.py`, `rebuild_v3.py`, `rebuild_final.py`, `upgrade_v2.py` (old generator scripts). Unused components: `CursorGlow`, `CursorTrail`, `EngineeringMind`, `GitHubStats`, `OrbitProjects`, `MagneticButton`.
+
+### Current page, top to bottom (from `page.tsx`)
+MatrixRain bg · LoadingScreen · ScrollProgress (top) · VerticalScrollProgress (side dot rail) · PremiumCursor · ParticleNetwork bg · Navigation ·
+**Hero** (typewriter, Globe3D particle sphere, 2 code-snippet cards, 22+/20+ count stats) · divider ·
+**About** (4 cards + stat row) · divider · **AIFocus** ("How I Think About AI" cards) · divider ·
+**Projects** (22 equal cards, category filter) · divider · **Skills** (tile grid with counters) · divider ·
+**Experience** (Terabeam internship ×2 roles, achievements, 3 certs) · divider · **Contact** · divider · **Quote**.
+
+Separate route: `/card` (digital business card). **Kept untouched** unless you say otherwise.
+
+## Target page
+
+| # | Section | Built from |
+|---|---|---|
+| 1 | **Hero**: name, one-line positioning, availability badge, View work / Resume, socials, neural-net canvas | Hero (rewritten) |
+| 2 | **Selected Work**: 5 case-study cards, 1 featured + expandable modal with architecture diagram | Projects (top 5) |
+| 3 | **Experience**: compact timeline + certs + one "Toolbox" row | Experience + Skills (compressed) |
+| 4 | **Archive**: remaining projects in a filterable table, collapsed | Projects (the rest) |
+| 5 | **Contact** + footer | Contact |
+| — | Global: one top nav with ⌘K hint, command palette + terminal mode, "Ask my portfolio" chat | new |
+
+Target height is about 4–5 desktop screens, down from roughly 12+ (I'll measure before and after once it runs).
+
+## Delete
+- MatrixRain, ParticleNetwork, LoadingScreen, PremiumCursor, ScrollProgress, VerticalScrollProgress (side rail), SectionDivider, Quote
+- About + AIFocus (they duplicate each other; one positioning line goes into the hero)
+- Skills grid and its counters (replaced by project tags and the Toolbox row)
+- Globe3D, the typewriter, the code-snippet cards, and the 22+/20+ stats (no outcome stats exist yet, so none are shown)
+- Unused components and the `.py` patch scripts listed above
+- Deps: `three`, `@react-three/fiber`, `@react-three/drei`, `@tsparticles/*`, `react-type-animation`, `gh-pages`
+
+## Merge
+- **AI-Based Code Editor + CodePilotAI** become one archive entry, "CodePilotAI", with both repos linked. TODO(puneeth): confirm they really are the same project.
+- **Network Performance Tester + iPerf Web Tool + Channel Connectivity Tester**: kept separate unless you say merge. They look related but are different repos.
+- **ParkMate + Park Matrix**: kept separate. Park Matrix is a data-analysis project.
+
+## Selected Work (proposed 5)
+1. **ParkMate**, featured (capstone; Kotlin/Compose, Supabase, Gemini, scoring algorithm, QR, Cashfree)
+2. **ML Translator**: Seq2Seq + Bahdanau attention
+3. **RAG Developer Assistant**
+4. **AI Resume Analyzer**
+5. **Autonomous Vehicle Obstacle Detection (YOLOv8)**, swapped in for U-Net because it has a **live HuggingFace demo**, which beats a repo link. U-Net moves to the archive. *Say if you'd rather keep U-Net.*
+
+Each card shows problem → approach → result → stack → links. Every result or metric starts as `TODO(puneeth)`.
+
+## Add (and how, kept lean)
+- **`src/data/site.ts`**: the single content file (profile, availability string, socials, projects, experience, certs, toolbox). Components only render it. The chat's knowledge base is generated from this same file, so the two can't drift.
+- **Ask-my-portfolio chat**
+  - `app/api/chat/route.ts`, Node runtime, `@anthropic-ai/sdk`, streaming, model `claude-haiku-5-5` (cheap and fast; switchable by env var).
+  - Retrieval: chunk `site.ts` plus a `knowledge.md` (resume text), score chunks with BM25-style keyword matching in-process, and send the top-k chunks as context. The model must cite project ids, which render as chips. A corpus this small needs no vector DB or embeddings API. The "how this works" panel says that honestly.
+  - Rate limit: in-memory per IP (e.g. 10 req/min). Ceiling: per serverless instance; swap to Upstash if it gets abused.
+  - With no key or an API error, the panel shows a friendly fallback message plus the email.
+  - Lazy-loaded: the chat bundle loads only after the button is clicked.
+- **Neural-net hero**: plain Canvas 2D (no three.js). Layers of nodes, signal propagates toward the cursor, click runs an animated forward pass. Pauses via IntersectionObserver and `visibilitychange`. A static SVG frame is shown on mobile, with `prefers-reduced-motion`, or when `navigator.hardwareConcurrency <= 4`. Dynamically imported.
+- **Command palette + terminal mode**: native `<dialog>` with focus trap, a fuzzy filter over sections, projects and actions. Terminal mode accepts `help`, `projects`, `whoami`, `contact`, `clear`, `exit`. No `cmdk` dependency.
+- **Motion**: Framer Motion stays for the modal, layout transitions and stagger (already installed). Section reveals use IntersectionObserver + CSS. Featured architecture diagram is an SVG with `stroke-dashoffset` tied to scroll. Magnetic CTA, card spotlight via CSS vars, copy toast. All of it is disabled under reduced motion.
+- **SEO**: `next/font` (Space Grotesk + JetBrains Mono, self-hosted), metadata, `app/opengraph-image.tsx` (next/og), `app/icon.svg`, `app/sitemap.ts`, `app/robots.ts`, JSON-LD Person in layout.
+- **Layout fixes**: `scroll-margin-top` on sections, no empty gap after the hero, one nav with an animated active state.
+
+## Design
+Near-black background with one subtle noise/grain texture and no grid, dots or glows. **Single accent: cyan `#22D3EE`.** Space Grotesk for display, system sans for body, JetBrains Mono only for small labels. No gradient headings; one accent word in the hero at most.
+
+## Phases (a commit after each)
+1. git init + branch, data file, strip deletions and deps, new layout/nav/hero (static), sections, fixes
+2. Selected Work + modal + archive
+3. Chat (API route + UI)
+4. Neural-net canvas
+5. Command palette + terminal
+6. Motion + micro-interactions
+7. SEO assets, responsive pass (375/768/1280/1920), Lighthouse, README update
+
+## Facts I'm unsure about (will be TODO(puneeth) unless you answer now)
+- Graduation: currently "Final year B.Tech CS, Sreyas Institute". Have you graduated (2026)?
+- Terabeam: "QA Intern (Automation), Mar 2026 – Present". Still current? Converted to full-time?
+- Capstone: the code says "presented at college expo" in one place and "won my college capstone" in another. Which is true?
+- **Two different LinkedIn URLs** are in use (`puneeth-raj-774506211` vs `puneeth-raj-45682b434`). Which is correct?
+- Production domain: `puneeth-dev.vercel.app`?
+- Availability line: what should it say (e.g. "Open to AI/ML engineering roles — available now")?
