@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import ProfilePhoto from "@/components/card/ProfilePhoto";
+import { activeTheme } from "@/data/themes";
 import styles from "./card.module.css";
 
 const TITLE = "Puneeth Raj | Digital Business Card";
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090A",
+  themeColor: activeTheme.paper,
   colorScheme: "dark",
 };
 

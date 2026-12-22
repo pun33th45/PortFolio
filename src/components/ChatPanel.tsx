@@ -85,7 +85,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
       role="dialog"
       aria-labelledby="chat-title"
       onKeyDown={(e) => e.key === "Escape" && onClose()}
-      className={`${open ? "flex" : "hidden"} fixed bottom-4 right-4 z-50 h-[min(36rem,calc(100svh-2rem))] w-[min(24rem,calc(100vw-2rem))] flex-col rounded-2xl border border-rule bg-surface shadow-2xl shadow-black/50`}
+      className={`${open ? "flex" : "hidden"} fixed bottom-4 right-4 z-50 h-[min(36rem,calc(100svh-2rem))] w-[min(24rem,calc(100vw-2rem))] flex-col rounded-3xl border border-rule bg-surface shadow-lift`}
     >
       <div className="flex items-center justify-between border-b border-rule px-4 py-3">
         <h2 id="chat-title" className="font-semibold">Ask about Puneeth</h2>
@@ -107,7 +107,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         )}
         {messages.map((m, i) =>
           m.role === "user" ? (
-            <p key={i} className="ml-8 rounded-xl bg-ink px-3 py-2 text-fg/90">{m.content}</p>
+            <p key={i} className="ml-8 rounded-xl bg-paper px-3 py-2 text-fg/90">{m.content}</p>
           ) : (
             <p key={i} className={`mr-4 leading-relaxed ${m.notice ? "text-muted" : "text-fg"}`}>
               {m.content ? <Answer text={m.content} onNavigate={onClose} /> : <span className="text-muted">Thinking…</span>}
@@ -139,9 +139,9 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
             maxLength={CHAT_MAX_CHARS}
             placeholder="Ask a question"
             autoComplete="off"
-            className="min-w-0 flex-1 rounded-full border border-rule bg-ink px-4 py-2 text-sm placeholder:text-muted focus:border-accent focus:outline-none"
+            className="min-w-0 flex-1 rounded-full border border-rule bg-paper px-4 py-2 text-sm placeholder:text-muted focus:border-accent focus:outline-none"
           />
-          <button type="submit" disabled={busy || !input.trim()} className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-ink disabled:opacity-40">
+          <button type="submit" disabled={busy || !input.trim()} className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-on-accent disabled:opacity-40">
             Ask
           </button>
         </div>

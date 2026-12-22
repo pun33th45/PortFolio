@@ -21,7 +21,7 @@ export default function CaseStudyDialog({ title, label = "Read case study", chil
         onClose={() => ref.current?.querySelectorAll("video").forEach((v) => v.pause())}
         // Clicking the backdrop (the dialog element itself, outside the panel) closes it.
         onClick={(e) => e.target === ref.current && ref.current.close()}
-        className="m-auto max-h-[90svh] w-[min(46rem,calc(100vw-2rem))] rounded-2xl border border-rule bg-surface p-0 text-fg backdrop:bg-ink/80 backdrop:backdrop-blur-sm"
+        className="m-auto max-h-[90svh] w-[min(46rem,calc(100vw-2rem))] rounded-3xl border border-rule bg-surface p-0 shadow-lift text-fg backdrop:bg-fg/25 backdrop:backdrop-blur-sm"
       >
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">

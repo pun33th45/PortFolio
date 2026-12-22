@@ -47,7 +47,7 @@ export function Pipeline({ steps, label }: { steps: string[]; label: string }) {
         <li key={s} className="relative text-sm leading-snug text-fg/90">
           <span
             aria-hidden="true"
-            className="absolute -left-[1.6rem] top-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-accent/70 bg-ink font-mono text-[9px] text-accent"
+            className="absolute -left-[1.6rem] top-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-accent/70 bg-paper font-mono text-[9px] text-accent"
           >
             {i + 1}
           </span>

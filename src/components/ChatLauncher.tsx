@@ -22,7 +22,7 @@ export default function ChatLauncher() {
         aria-expanded={open}
         aria-controls="chat-panel"
         hidden={open}
-        className="fixed bottom-4 right-4 z-50 rounded-full border border-accent/40 bg-surface px-5 py-3 text-sm font-medium shadow-lg shadow-black/40 transition hover:border-accent"
+        className="fixed bottom-4 right-4 z-50 rounded-full border border-accent/40 bg-surface px-5 py-3 text-sm font-medium shadow-lift transition hover:border-accent"
       >
         <span className="mr-2 inline-block h-2 w-2 rounded-full bg-accent align-middle" aria-hidden="true" />
         Ask about Puneeth

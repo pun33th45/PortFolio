@@ -1,18 +1,20 @@
-// A frozen frame of the hero network. Rendered on the server; it is also the fallback
-// for mobile, low-power devices and prefers-reduced-motion once the live canvas lands.
-const LAYERS = [4, 6, 6, 3];
-const W = 520;
-const H = 420;
+// The hero network, drawn for the light theme: thin ink lines, accent nodes.
+// Server-rendered and static; the intro's "network" variant reuses LAYERS/nodes geometry.
+export const LAYERS = [4, 6, 6, 3];
+export const W = 520;
+export const H = 420;
 
-const nodes = LAYERS.map((n, l) =>
-  Array.from({ length: n }, (_, i) => ({ x: 40 + (l * (W - 80)) / (LAYERS.length - 1), y: ((i + 1) * H) / (n + 1) })),
-);
+export const layout = (layers: number[]) =>
+  layers.map((n, l) =>
+    Array.from({ length: n }, (_, i) => ({ x: 40 + (l * (W - 80)) / (layers.length - 1), y: ((i + 1) * H) / (n + 1) })),
+  );
+const nodes = layout(LAYERS);
 // One lit path through the network, so the frame reads as "a forward pass".
 const LIT = [1, 2, 4, 1];
 
-export default function StaticNetwork({ className = "" }: { className?: string }) {
+export default function StaticNetwork({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className={className} aria-hidden="true">
+    <svg viewBox={`0 0 ${W} ${H}`} className={className} style={style} aria-hidden="true">
       {nodes.slice(0, -1).map((layer, l) =>
         layer.map((a, i) =>
           nodes[l + 1].map((b, j) => {
@@ -21,9 +23,9 @@ export default function StaticNetwork({ className = "" }: { className?: string }
               <line
                 key={`${l}-${i}-${j}`}
                 x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                stroke={lit ? "#22D3EE" : "#8B98A7"}
-                strokeOpacity={lit ? 0.9 : 0.12}
-                strokeWidth={lit ? 1.5 : 1}
+                className={lit ? "stroke-accent" : "stroke-fg"}
+                strokeOpacity={lit ? 0.9 : 0.13}
+                strokeWidth={lit ? 1.6 : 0.8}
               />
             );
           }),
@@ -36,9 +38,9 @@ export default function StaticNetwork({ className = "" }: { className?: string }
             <circle
               key={`${l}-${i}`}
               cx={p.x} cy={p.y} r={lit ? 7 : 5}
-              fill={lit ? "#22D3EE" : "#121821"}
-              stroke={lit ? "#22D3EE" : "#8B98A7"}
-              strokeOpacity={lit ? 1 : 0.4}
+              className={lit ? "fill-accent stroke-accent" : "fill-paper stroke-accent"}
+              strokeOpacity={lit ? 1 : 0.55}
+              strokeWidth={1.2}
             />
           );
         }),

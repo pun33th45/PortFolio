@@ -6,6 +6,7 @@ export const profile = {
   name: "Puneeth Raj",
   role: "AI Engineer",
   positioning: "I build AI systems that show their evidence: retrieval (RAG), voice agents and computer vision.",
+  positioningAccent: "evidence", // this one word is set in the serif italic
   // One value drives every availability mention on the site.
   // TODO(puneeth): confirm wording.
   availability: "Open to full-time AI/ML and full-stack roles, available immediately",

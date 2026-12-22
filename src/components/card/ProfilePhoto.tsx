@@ -19,7 +19,7 @@ export default function ProfilePhoto({ sizes, className }: ProfilePhotoProps) {
       <span
         role="img"
         aria-label="Puneeth Raj"
-        className="absolute inset-0 flex items-center justify-center text-4xl font-bold tracking-tight text-[#969A98]"
+        className="absolute inset-0 flex items-center justify-center text-4xl font-bold tracking-tight text-muted"
       >
         PR
       </span>

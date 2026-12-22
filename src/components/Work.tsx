@@ -45,7 +45,7 @@ function Metrics({ p, large = false }: { p: Project; large?: boolean }) {
 
 function Featured({ p }: { p: Project }) {
   return (
-    <article id={`project-${p.id}`} className="rounded-2xl border border-rule bg-surface p-6 sm:p-10">
+    <article id={`project-${p.id}`} className="rounded-3xl border border-rule bg-surface p-6 shadow-soft sm:p-10">
       <p className="text-muted">{p.tagline}</p>
       <h3 className="mt-1 text-4xl font-semibold tracking-tight sm:text-5xl">{p.title}</h3>
       <KeyResult p={p} />
@@ -77,7 +77,7 @@ function Featured({ p }: { p: Project }) {
 
 function Card({ p }: { p: Project }) {
   return (
-    <article id={`project-${p.id}`} className="flex flex-col rounded-2xl border border-rule p-6 sm:p-8">
+    <article id={`project-${p.id}`} className="flex flex-col rounded-3xl border border-rule bg-surface p-6 shadow-soft sm:p-8">
       <p className="text-sm text-muted">{p.tagline}</p>
       <h3 className="mt-1 text-2xl font-semibold tracking-tight">{p.title}</h3>
       <KeyResult p={p} />
@@ -101,7 +101,7 @@ function Card({ p }: { p: Project }) {
 function Small({ p }: { p: Project }) {
   const related = experience.find((e) => e.projectId === p.id);
   return (
-    <article id={`project-${p.id}`} className="mt-4 grid gap-x-10 rounded-2xl border border-dashed border-rule p-6 md:grid-cols-[1fr_1.6fr]">
+    <article id={`project-${p.id}`} className="mt-4 grid gap-x-10 rounded-3xl border border-dashed border-rule p-6 md:grid-cols-[1fr_1.6fr]">
       <div>
         <p className="text-sm text-muted">{p.tagline}</p>
         <h3 className="mt-1 text-xl font-semibold tracking-tight">{p.title}</h3>
@@ -133,7 +133,7 @@ function Detail({ p }: { p: Project }) {
 
       {p.media && (
         <figure>
-          <video controls preload="none" playsInline poster={p.media.poster} width={1280} height={720} className="w-full rounded-lg border border-rule bg-ink">
+          <video controls preload="none" playsInline poster={p.media.poster} width={1280} height={720} className="w-full rounded-lg border border-rule bg-paper">
             <source src={p.media.src} type="video/mp4" />
           </video>
           <figcaption className="mt-2 text-xs text-muted">

@@ -10,7 +10,7 @@ export default function Experience() {
         <ol className="relative border-l border-rule">
           {experience.map((e) => (
             <li key={e.id} id={`exp-${e.id}`} className="relative pb-8 pl-6 last:pb-0">
-              <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full border border-accent bg-ink" aria-hidden="true" />
+              <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full border border-accent bg-paper" aria-hidden="true" />
               <p className="font-mono text-xs text-muted">{e.when}</p>
               <h3 className="mt-1 font-semibold">
                 {e.title} <span className="font-normal text-muted">at {e.org}</span>

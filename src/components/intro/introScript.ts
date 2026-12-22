@@ -1,0 +1,3 @@
+// Runs inline before first paint on the home page. Decides whether the intro plays and wires
+// "any click, scroll or key skips it". States are documented in globals.css.
+export const introScript = `(function(){var h=document.documentElement;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches){h.dataset.intro="reduced";return}if(location.hash||sessionStorage.getItem("intro-seen"))return;sessionStorage.setItem("intro-seen","1")}catch(e){return}h.dataset.intro="play";var s=function(){var t=h.dataset.intro;if(t==="play"||t==="run"){h.dataset.intro="skip";dispatchEvent(new Event("intro:skip"))}};["keydown","wheel","touchmove","pointerdown"].forEach(function(e){addEventListener(e,s,{capture:true,passive:true})})})()`;

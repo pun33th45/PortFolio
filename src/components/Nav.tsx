@@ -18,7 +18,7 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-rule/60 bg-ink/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-rule/60 bg-paper/80 backdrop-blur-md">
       <nav aria-label="Main" className="mx-auto flex h-14 max-w-page items-center justify-between px-5 sm:px-8">
         <a href="#top" className="font-semibold tracking-tight">
           <span className="sm:hidden">PR</span>

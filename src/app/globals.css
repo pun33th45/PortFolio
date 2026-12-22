@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -11,19 +11,45 @@ html {
 }
 
 body {
-  @apply bg-ink text-fg font-sans antialiased;
+  @apply bg-paper text-fg font-sans antialiased;
   font-optical-sizing: auto;
 }
 
-/* The one background texture: fine grain. */
+/* Fine grain over everything, at low opacity. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero aura: three soft pastel blobs drifting slowly. Radial gradients only, no filter: cheap to animate.
+   The strongest blob opacity (0.7) is what scripts/check-contrast.mjs assumes. */
+.aura {
+  position: absolute;
+  inset: 0;
+  z-index: -20;
+  pointer-events: none;
+}
+.aura span {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  opacity: 0.7;
+  will-change: transform;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.aura span:nth-child(1) { background: radial-gradient(closest-side, var(--c-aura-1), transparent); top: -30vmax; right: -12vmax; }
+.aura span:nth-child(2) { background: radial-gradient(closest-side, var(--c-aura-2), transparent); top: -6vmax; left: -26vmax; opacity: 0.6; animation-duration: 32s; animation-direction: alternate-reverse; }
+.aura span:nth-child(3) { background: radial-gradient(closest-side, var(--c-aura-3), transparent); bottom: -34vmax; right: 18vw; opacity: 0.55; animation-duration: 38s; }
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-6vmax, 5vmax, 0) scale(1.12); }
 }
 
 /* Keep anchor targets clear of the fixed nav. */
@@ -37,15 +63,39 @@ html:has(dialog[open]) {
 }
 
 :focus-visible {
-  outline: 2px solid theme("colors.accent");
+  outline: 2px solid rgb(var(--c-accent));
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 ::selection {
-  background: theme("colors.accent");
-  color: theme("colors.ink");
+  background: rgb(var(--c-accent));
+  color: rgb(var(--c-onAccent));
 }
+
+/* ── Intro ──────────────────────────────────────────────────────────────
+   data-intro on <html> is set by an inline script before first paint:
+   play    → the static cover (with Skip) hides the page until the intro mounts
+   run     → the intro is animating; the real hero is hidden underneath it
+   reveal  → the intro is morphing into the hero; the rest of the hero fades up
+   done / skip → normal page
+   reduced → prefers-reduced-motion: no intro, a 300 ms fade of the hero        */
+#intro-cover { display: none; }
+html[data-intro="play"] #intro-cover,
+html[data-intro="run"] #intro-cover {
+  display: flex;
+  /* Failsafe: if the intro script never loads, the cover lifts itself. */
+  animation: cover-out 0.3s ease 4s forwards;
+}
+@keyframes cover-out { to { opacity: 0; visibility: hidden; } }
+
+html[data-intro="run"] #hero-name,
+html[data-intro="reveal"] #hero-name { opacity: 0; }
+
+.hero-rest { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d, 0ms); }
+html[data-intro="run"] .hero-rest { opacity: 0; transform: translateY(14px); transition: none; }
+
+@keyframes hero-fade { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -58,4 +108,7 @@ html:has(dialog[open]) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .aura span { animation-play-state: paused; }
+  /* The one motion kept: a short fade of the hero (id selector outranks the rule above). */
+  html[data-intro="reduced"] #top { animation: hero-fade 300ms ease-out !important; }
 }
