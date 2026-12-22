@@ -26,7 +26,7 @@ export default function Contact() {
         <h2 className="max-w-4xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
           Building something with AI? Let&apos;s talk.
         </h2>
-        <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-12">
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-12">
           <div>
             <p className="flex items-center gap-2 text-muted">
               <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />

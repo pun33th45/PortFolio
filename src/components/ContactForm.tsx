@@ -64,7 +64,7 @@ export default function ContactForm() {
     errors[name] && <p id={`cf-${name}-error`} className="mt-1.5 text-sm text-red-300">{errors[name]}</p>;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
       <div>
         <label htmlFor="cf-name" className="text-sm font-medium">Name</label>
         <input {...field("name")} type="text" autoComplete="name" className={input} />
@@ -83,7 +83,8 @@ export default function ContactForm() {
       {/* Honeypot: people never see or fill it; Formspree drops submissions where it has a value. */}
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+      {/* Row-reversed: the button sits at the right edge, any error message to its left. */}
+      <div className="flex flex-row-reverse flex-wrap items-center gap-4 sm:col-span-2">
         <button
           type="submit"
           disabled={status === "sending"}
