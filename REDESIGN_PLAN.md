@@ -123,3 +123,8 @@ Projects are a numbered index (01–06) with a hover preview on desktop and tap-
 - Skills: clicking/tapping a chip opens SourceStack (SkillStack.tsx, lazy with motion + hugeicons): what the tool is (src/data/skillInfo.ts) and the projects that use it.
 - Work opens with ScrollExpand (WorkReel.tsx) over a 10 s ChronoLegal clip (public/work, from the cropped demo; no taskbar frames). Skipped under reduced motion. Adds ~2 screens of scroll.
 - Page height: 4732px at 1280, 5604px at 375.
+
+## Round: LineSpiral reel, hover-only name, floating skill card
+- TechText `sweep={false}`: the name effect runs only under the cursor.
+- Work reel: ChronoLegal video removed; ScrollExpand (local `mediaNode` edit) now grows a cyan React Bits LineSpiral (lazy, 7.8 kB gz) and the overlay lists the six projects with a link to the index.
+- Skills: the SourceStack card floats under the clicked chip (absolute, z-30) instead of adding height below the rows.

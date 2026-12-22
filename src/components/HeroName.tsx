@@ -38,7 +38,7 @@ export default function HeroName({ name, className }: { name: string; className:
       {tech && (
         // The canvas box is 1.6em tall so TechText never shrinks the glyphs; negative margins keep the h1's 0.95em line.
         <span aria-hidden="true" className="block" style={{ height: tech.size * 1.6, margin: `${-tech.size * 0.325}px 0`, width: `min(100%, ${tech.size * 6.4}px)` }}>
-          <tech.Comp text={name} fontSize={tech.size} fontWeight={600} letterSpacing={-0.025} align="left" color={theme.fg} accentColor={theme.accent} />
+          <tech.Comp text={name} fontSize={tech.size} fontWeight={600} letterSpacing={-0.025} align="left" color={theme.fg} accentColor={theme.accent} sweep={false} />
         </span>
       )}
     </h1>

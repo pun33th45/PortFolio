@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { projects, skillRows } from "@/data/site";
 
 // The SourceStack (and motion with it) loads only when a chip is clicked or tapped.
@@ -40,6 +40,9 @@ function Logo({ skill, logos }: { skill: string; logos: Record<string, string> |
 export default function Skills() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
+  // Where the card floats: just under the clicked chip, kept inside the section. The loop pauses while a chip is pressed.
+  const [anchor, setAnchor] = useState({ left: 0, top: 0, width: 380 });
+  const section = useRef<HTMLElement>(null);
   const [logos, setLogos] = useState<Record<string, string> | null>(null);
   const active = hovered ?? pinned;
 
@@ -65,7 +68,14 @@ export default function Skills() {
         onPointerLeave={() => setHovered(null)}
         onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHovered(skill)}
         onBlur={() => setHovered(null)}
-        onClick={() => setPinned(pinned === skill ? null : skill)}
+        onClick={(e) => {
+          const sec = section.current!.getBoundingClientRect();
+          const chip = e.currentTarget.getBoundingClientRect();
+          const width = Math.min(380, sec.width - 16);
+          const left = Math.min(Math.max(chip.left - sec.left, 8), sec.width - width - 8);
+          setAnchor({ left, top: chip.bottom - sec.top + 8, width });
+          setPinned(pinned === skill ? null : skill);
+        }}
         className={`flex items-center gap-2 whitespace-nowrap rounded-full border bg-surface px-3 py-1.5 text-sm transition duration-200 motion-reduce:transition-none ${
           active === skill ? "scale-105 border-accent text-accent" : "border-rule text-fg/85 hover:scale-105 hover:border-accent hover:text-accent"
         }`}
@@ -77,7 +87,7 @@ export default function Skills() {
   );
 
   return (
-    <section id="skills" className="mx-auto max-w-page px-5 py-10 sm:px-8">
+    <section ref={section} id="skills" className="relative mx-auto max-w-page px-5 py-10 sm:px-8">
       <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Skills</h2>
 
       <div className="mt-5 space-y-3">
@@ -103,7 +113,7 @@ export default function Skills() {
       </div>
 
       {pinned && (
-        <div className="mt-4">
+        <div className="absolute z-30" style={anchor}>
           <SkillStack key={pinned} skill={pinned} uses={usedIn(pinned)} logo={logos?.[pinned]} onClose={() => setPinned(null)} />
         </div>
       )}

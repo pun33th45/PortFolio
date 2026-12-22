@@ -1,4 +1,4 @@
-// React Bits ScrollExpand (JS + CSS), unmodified.
+// React Bits ScrollExpand (JS + CSS). Local edit: a `children`-free `mediaNode` prop renders custom content (e.g. a canvas) in the frame.
 'use client';
 
 import { useCallback, useEffect, useRef } from 'react';
@@ -14,6 +14,7 @@ const smoothstep = (edge0, edge1, x) => {
 
 const ScrollExpand = ({
   src = '',
+  mediaNode = null,
   mediaType = 'image',
   poster = '',
   alt = '',
@@ -188,8 +189,9 @@ const ScrollExpand = ({
     };
   }, [applyProgress, useWindowScroll]);
 
-  const media =
-    mediaType === 'video' ? (
+  const media = mediaNode ? (
+    <div ref={mediaRef} className="scroll-expand__media">{mediaNode}</div>
+  ) : mediaType === 'video' ? (
       <video
         ref={mediaRef}
         className="scroll-expand__media"

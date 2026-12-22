@@ -1,16 +1,17 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { projects } from "@/data/site";
 import ScrollExpandJs from "./reactbits/ScrollExpand";
 import { loose } from "./reactbits/loose";
 
 const ScrollExpand = loose(ScrollExpandJs);
-const p = projects[0]; // ChronoLegal: the only project with a clean screen recording
+const LineSpiral = loose(dynamic(() => import("./reactbits/LineSpiral"), { ssr: false }));
 
 /**
- * Opens Selected work: React Bits ScrollExpand grows a 10 s ChronoLegal clip to full screen as you scroll,
- * then shows the project over it. Mounted after hydration (it sits below the hero) and skipped under reduced
- * motion, where it would only be two screens of scrolling. Phones get a wider, shorter frame for the wide clip.
+ * Opens Selected work: React Bits ScrollExpand grows a LineSpiral (WebGL) frame to full screen as you scroll,
+ * then lists the projects over it. Mounted after hydration (it sits below the hero) and skipped under reduced
+ * motion, where it would only be two screens of scrolling. LineSpiral pauses itself when off-screen.
  */
 export default function WorkReel() {
   const [mode, setMode] = useState<"wide" | "narrow" | null>(null);
@@ -24,34 +25,24 @@ export default function WorkReel() {
   const narrow = mode === "narrow";
   return (
     <ScrollExpand
-      className={narrow ? "work-reel work-reel--narrow" : "work-reel"}
-      src="/work/chronolegal-loop.mp4"
-      poster="/work/chronolegal-loop.jpg"
-      mediaType="video"
-      title={p.title}
+      className="work-reel"
+      mediaNode={<LineSpiral colors={["#e6fbff", "#67e8f9", "#0891b2"]} dpr={narrow ? 1 : undefined} clickBurst={false} />}
+      title="Selected work"
       scrollHint="Scroll"
       useWindowScroll
-      startWidth={narrow ? 88 : 56}
-      startHeight={narrow ? 26 : 54}
+      startWidth={narrow ? 84 : 56}
+      startHeight={narrow ? 46 : 54}
       startRadius={20}
-      mediaZoom={narrow ? 1.6 : 1.3}
+      mediaZoom={1.3}
       scrollDistance={0.8}
       holdDistance={0.25}
-      overlayScrim={0.7}
+      overlayScrim={0.55}
     >
-      <div className="flex flex-col items-center rounded-2xl border border-white/10 bg-black/70 px-6 py-6 backdrop-blur-md sm:px-10 sm:py-8">
-      <p className="font-mono text-sm text-white/70">01 {p.title}</p>
-      <p className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-5xl">{p.tagline}</p>
-      <p className="mt-3 text-lg text-accent">{p.proof}</p>
-      <a
-        href={p.links.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-6 rounded-full bg-accent px-6 py-3 font-medium text-on-accent transition hover:shadow-glow"
-      >
-        View on GitHub<span className="sr-only"> (opens in a new tab)</span>
+      <p className="text-2xl font-semibold tracking-tight text-white sm:text-5xl">{projects.length} projects</p>
+      <p className="mt-3 max-w-xl text-lg text-white/80">{projects.map((p) => p.title).join(", ")}.</p>
+      <a href="#work-list" className="mt-6 rounded-full bg-accent px-6 py-3 font-medium text-on-accent transition hover:shadow-glow">
+        See the projects
       </a>
-      </div>
     </ScrollExpand>
   );
 }
