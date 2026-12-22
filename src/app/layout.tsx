@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { profile } from "@/data/site";
-import { activeTheme, themeCss } from "@/data/themes";
+import { theme, themeCss } from "@/data/themes";
 import "./globals.css";
 
 const sans = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -16,20 +16,24 @@ export const metadata: Metadata = {
   description: `${profile.positioning} ${profile.availability}.`,
   openGraph: { type: "website", url: "/", title, description: profile.positioning, siteName: profile.name },
   twitter: { card: "summary_large_image", title, description: profile.positioning },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "32x32" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
-export const viewport: Viewport = { themeColor: activeTheme.paper };
+export const viewport: Viewport = { themeColor: theme.paper, colorScheme: "dark" };
 
-// Dev-only theme preview (DevToggle) persists in localStorage; apply it before paint to avoid a flash.
-const themeScript = `try{var t=localStorage.getItem("dev-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // data-theme / data-intro are set by inline scripts before hydration.
+    // data-intro is set by an inline script before hydration.
     <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
-        {process.env.NODE_ENV === "development" && <script dangerouslySetInnerHTML={{ __html: themeScript }} />}
       </head>
       <body>{children}</body>
     </html>

@@ -1,29 +1,46 @@
 "use client";
+// Adds the Galaxy star field behind the intro, on capable desktops only, and removes it when the intro ends.
+// The intro itself is plain inline JS (introScript.ts) and does not wait for this.
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useState } from "react";
-import type { IntroVariant } from "./IntroOverlay";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
-const IntroOverlay = dynamic(() => import("./IntroOverlay"), { ssr: false });
+// Galaxy.jsx is untyped; its props are all optional.
+const Galaxy = dynamic(() => import("./Galaxy"), { ssr: false }) as React.ComponentType<Record<string, unknown>>;
 
-/** Mounts the intro only when the inline script in page.tsx chose to play it (first visit this session). */
+/** Stars only where they cost nothing noticeable: large screen, mouse, enough cores, no data saver. */
+function canAffordGalaxy() {
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  return (
+    matchMedia("(min-width: 1024px) and (pointer: fine)").matches &&
+    (nav.hardwareConcurrency ?? 0) >= 6 &&
+    (nav.deviceMemory ?? 8) >= 4 &&
+    !nav.connection?.saveData
+  );
+}
+
 export default function IntroGate() {
-  const [variant, setVariant] = useState<IntroVariant | null>(null);
+  const [sky, setSky] = useState<{ el: HTMLElement; colors: string[] } | null>(null);
 
   useEffect(() => {
     const html = document.documentElement;
-    if (html.dataset.intro !== "play") return;
-    // Too late (slow network): the CSS failsafe has already lifted the cover, so don't play over the page.
-    if (performance.now() > 3500) {
-      html.dataset.intro = "done";
-      return;
-    }
-    let v: IntroVariant = "retrieved";
-    try {
-      if (localStorage.getItem("dev-intro") === "network") v = "network";
-    } catch {}
-    setVariant(v);
+    const el = document.getElementById("intro-sky");
+    if (!el || !["play", "run"].includes(html.dataset.intro ?? "") || !canAffordGalaxy()) return;
+    const cs = getComputedStyle(html);
+    const color = (v: string) => `rgb(${cs.getPropertyValue(v).trim().replace(/ /g, ",")})`;
+    setSky({ el, colors: [color("--c-accent"), color("--c-fg")] });
+    const off = () => setSky(null);
+    addEventListener("intro:done", off);
+    addEventListener("intro:skip", off);
+    return () => {
+      removeEventListener("intro:done", off);
+      removeEventListener("intro:skip", off);
+    };
   }, []);
 
-  const done = useCallback(() => setVariant(null), []);
-  return variant ? <IntroOverlay variant={variant} onDone={done} /> : null;
+  if (!sky) return null;
+  return createPortal(
+    <Galaxy transparent starColors={sky.colors} mouseInteraction={false} clickWarp={false} layers={4} dpr={1} density={1} glowIntensity={0.3} twinkleIntensity={0.4} starSpeed={0.4} opacity={0.6} />,
+    sky.el,
+  );
 }

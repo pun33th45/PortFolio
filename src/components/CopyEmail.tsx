@@ -17,7 +17,7 @@ export default function CopyEmail({ email }: { email: string }) {
   return (
     <button
       onClick={copy}
-      className="rounded-full bg-accent px-6 py-3 font-medium text-on-accent transition hover:bg-fg"
+      className="rounded-full bg-accent px-6 py-3 font-medium text-on-accent transition hover:shadow-glow"
     >
       <span aria-live="polite">{copied ? "Email copied" : "Copy email"}</span>
     </button>

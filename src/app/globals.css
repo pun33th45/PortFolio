@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html {
@@ -22,13 +22,12 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: multiply;
+  opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Hero aura: three soft pastel blobs drifting slowly. Radial gradients only, no filter: cheap to animate.
-   The strongest blob opacity (0.7) is what scripts/check-contrast.mjs assumes. */
+/* Hero aura: one very faint cyan glow drifting slowly. A radial gradient, no filter: cheap to animate.
+   Its opacity is theme.auraAlpha, which scripts/check-contrast.mjs assumes. */
 .aura {
   position: absolute;
   inset: 0;
@@ -37,19 +36,19 @@ body::before {
 }
 .aura span {
   position: absolute;
-  width: 60vmax;
-  height: 60vmax;
+  top: -28vmax;
+  right: -14vmax;
+  width: 70vmax;
+  height: 70vmax;
   border-radius: 50%;
-  opacity: 0.7;
+  opacity: 0.1;
+  background: radial-gradient(closest-side, rgb(var(--c-accent)), transparent);
   will-change: transform;
-  animation: drift 26s ease-in-out infinite alternate;
+  animation: drift 30s ease-in-out infinite alternate;
 }
-.aura span:nth-child(1) { background: radial-gradient(closest-side, var(--c-aura-1), transparent); top: -30vmax; right: -12vmax; }
-.aura span:nth-child(2) { background: radial-gradient(closest-side, var(--c-aura-2), transparent); top: -6vmax; left: -26vmax; opacity: 0.6; animation-duration: 32s; animation-direction: alternate-reverse; }
-.aura span:nth-child(3) { background: radial-gradient(closest-side, var(--c-aura-3), transparent); bottom: -34vmax; right: 18vw; opacity: 0.55; animation-duration: 38s; }
 @keyframes drift {
   from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-6vmax, 5vmax, 0) scale(1.12); }
+  to { transform: translate3d(-8vmax, 6vmax, 0) scale(1.1); }
 }
 
 /* Keep anchor targets clear of the fixed nav. */
@@ -75,25 +74,31 @@ html:has(dialog[open]) {
 
 /* ── Intro ──────────────────────────────────────────────────────────────
    data-intro on <html> is set by an inline script before first paint:
-   play    → the static cover (with Skip) hides the page until the intro mounts
-   run     → the intro is animating; the real hero is hidden underneath it
-   reveal  → the intro is morphing into the hero; the rest of the hero fades up
+   play    → the server-rendered cover shows the fragments and Skip from the first frame
+   run     → the inline intro script (introScript.ts) animates the cover; the real hero sits underneath
+   reveal  → the name morphs onto the real h1; the rest of the hero slides up
    done / skip → normal page
    reduced → prefers-reduced-motion: no intro, a 300 ms fade of the hero        */
 #intro-cover { display: none; }
 html[data-intro="play"] #intro-cover,
-html[data-intro="run"] #intro-cover {
-  display: flex;
-  /* Failsafe: if the intro script never loads, the cover lifts itself. */
-  animation: cover-out 0.3s ease 4s forwards;
-}
+html[data-intro="run"] #intro-cover,
+html[data-intro="reveal"] #intro-cover { display: block; }
+/* Failsafe: if the intro script never arrives, the cover lifts itself. Only before the intro starts. */
+html[data-intro="play"] #intro-cover { animation: cover-out 0.3s ease 4s forwards; }
 @keyframes cover-out { to { opacity: 0; visibility: hidden; } }
+html[data-intro="reveal"] #intro-cover { pointer-events: none; }
 
-html[data-intro="run"] #hero-name,
+/* The assembling name. The real h1 stays painted under the opaque cover (so LCP is the first frame)
+   and is hidden only while the name glides onto it. */
+#intro-name { display: none; }
+html[data-intro="run"] #intro-name,
+html[data-intro="reveal"] #intro-name { display: block; }
 html[data-intro="reveal"] #hero-name { opacity: 0; }
 
-.hero-rest { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d, 0ms); }
-html[data-intro="run"] .hero-rest { opacity: 0; transform: translateY(14px); transition: none; }
+/* Transform only (no opacity), so text is never measured mid-fade: the cover fading away does the reveal. */
+.hero-rest { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d, 0ms); }
+html[data-intro="play"] .hero-rest,
+html[data-intro="run"] .hero-rest { transform: translateY(18px); transition: none; }
 
 @keyframes hero-fade { from { opacity: 0; } }
 

@@ -4,12 +4,12 @@
   /* Colours come from the site theme (src/data/themes.ts). */
   --bg: rgb(var(--c-paper));
   --surface: rgb(var(--c-surface));
-  --surface-2: rgb(var(--c-rule) / 0.55);
+  --surface-2: rgb(var(--c-rule) / 0.05);
   --text: rgb(var(--c-fg));
   --muted: rgb(var(--c-muted));
   --accent: rgb(var(--c-accent));
   --accent-soft: rgb(var(--c-accent) / 0.45);
-  --line: rgb(var(--c-rule));
+  --line: var(--rule);
   --display: var(--font-sans), system-ui, sans-serif;
   --body: var(--font-sans), system-ui, sans-serif;
   --mono: var(--font-mono), ui-monospace, monospace;

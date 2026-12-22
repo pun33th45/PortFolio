@@ -1,18 +1,11 @@
-// WCAG 2.x contrast check for every theme in src/data/themes.ts, including the
-// alpha-blended text colours the components use (text-fg/90, text-fg/85) and text over the hero aura.
+// WCAG 2.x contrast check for the theme in src/data/themes.ts, including the alpha-blended text colours
+// the components use (text-fg/90, text-fg/85, intro fragments) and text over the hero aura.
 // Usage: node scripts/check-contrast.mjs   (exits 1 if any pair is below AA)
 import { readFileSync } from "node:fs";
 
 const src = readFileSync(new URL("../src/data/themes.ts", import.meta.url), "utf8");
-const block = src.slice(src.indexOf("export const themes"), src.indexOf("} satisfies"));
-const themes = {};
-for (const [, id, body] of block.matchAll(/(\w+): \{([^}]+)\}/g)) {
-  const t = {};
-  for (const [, k, v] of body.matchAll(/(\w+): "(#[0-9A-Fa-f]{6})"/g)) t[k] = v;
-  t.name = body.match(/name: "([^"]+)"/)[1];
-  t.aura = [...body.matchAll(/"(#[0-9A-Fa-f]{6})"/g)].map((m) => m[1]).slice(-3);
-  themes[id] = t;
-}
+const t = Object.fromEntries([...src.matchAll(/(\w+): "(#[0-9A-Fa-f]{6})"/g)].map((m) => [m[1], m[2]]));
+const auraAlpha = Number(src.match(/auraAlpha: ([\d.]+)/)[1]);
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const toHex = (c) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
@@ -23,31 +16,30 @@ const lum = (h) => {
 };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-const AURA_ALPHA = 0.7; // must match the strongest aura blob opacity in globals.css
-let failed = 0;
-for (const [id, t] of Object.entries(themes)) {
-  // Worst case behind hero text: the darkest aura blob at full strength over the paper.
-  const auraWorst = t.aura.map((c) => mix(c, t.paper, AURA_ALPHA)).sort((a, b) => lum(a) - lum(b))[0];
-  const backgrounds = { paper: t.paper, surface: t.surface, aura: auraWorst };
-  const pairs = [];
-  for (const [bgName, bg] of Object.entries(backgrounds)) {
-    pairs.push([`fg on ${bgName}`, t.fg, bg]);
-    pairs.push([`fg/90 on ${bgName}`, mix(t.fg, bg, 0.9), bg]);
-    pairs.push([`fg/85 on ${bgName}`, mix(t.fg, bg, 0.85), bg]);
-    pairs.push([`muted on ${bgName}`, t.muted, bg]);
-    pairs.push([`accent on ${bgName}`, t.accent, bg]);
-  }
-  pairs.push(["onAccent on accent (button)", t.onAccent, t.accent]);
-  pairs.push(["onAccent on fg (button hover)", t.onAccent, t.fg]);
-  pairs.push(["muted on paper inside chat (bubble)", t.muted, t.paper]);
-
-  console.log(`\n${t.name} (${id})`);
-  for (const [label, fg, bg] of pairs) {
-    const r = ratio(fg, bg);
-    const ok = r >= 4.5;
-    if (!ok) failed++;
-    console.log(`  ${ok ? "pass" : "FAIL"}  ${r.toFixed(2).padStart(5)}:1  ${label}  (${fg} on ${bg})`);
-  }
+// Backgrounds text sits on: the page, cards, the brightest point of the cyan aura, and translucent panels.
+const backgrounds = {
+  paper: t.paper,
+  surface: t.surface,
+  "aura peak": mix(t.accent, t.paper, auraAlpha),
+  "surface/80 on paper": mix(t.surface, t.paper, 0.8),
+};
+const pairs = [];
+for (const [name, bg] of Object.entries(backgrounds)) {
+  pairs.push([`fg on ${name}`, t.fg, bg]);
+  pairs.push([`fg/90 on ${name}`, mix(t.fg, bg, 0.9), bg]);
+  pairs.push([`fg/85 on ${name}`, mix(t.fg, bg, 0.85), bg]);
+  pairs.push([`muted on ${name}`, t.muted, bg]);
+  pairs.push([`accent on ${name}`, t.accent, bg]);
 }
-console.log(failed ? `\n${failed} pair(s) below AA 4.5:1` : "\nAll pairs pass WCAG AA (4.5:1)");
+pairs.push(["muted on surface/80 (intro fragments)", t.muted, backgrounds["surface/80 on paper"]]);
+pairs.push(["onAccent on accent (button)", t.onAccent, t.accent]);
+
+let failed = 0;
+for (const [label, fg, bg] of pairs) {
+  const r = ratio(fg, bg);
+  const ok = r >= 4.5;
+  if (!ok) failed++;
+  console.log(`  ${ok ? "pass" : "FAIL"}  ${r.toFixed(2).padStart(5)}:1  ${label}  (${fg} on ${bg})`);
+}
+console.log(failed ? `\n${failed} pair(s) below AA 4.5:1` : `\nAll ${pairs.length} pairs pass WCAG AA (4.5:1)`);
 process.exitCode = failed ? 1 : 0;

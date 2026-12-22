@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/site";
-import { activeTheme as t } from "@/data/themes";
+import { theme as t } from "@/data/themes";
 
 export const alt = `${profile.name}, ${profile.role}`;
 export const size = { width: 1200, height: 630 };
@@ -24,14 +24,14 @@ export default async function OpengraphImage() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 88, color: t.fg, fontFamily: "Bricolage",
         backgroundColor: t.paper,
-        backgroundImage: `radial-gradient(circle at 92% 8%, ${t.aura[0]} 0%, ${t.paper}00 45%), radial-gradient(circle at 55% 110%, ${t.aura[1]} 0%, ${t.paper}00 40%)` }}>
+        backgroundImage: `radial-gradient(circle at 92% 6%, ${t.accent}26 0%, ${t.paper}00 48%)` }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: t.muted }}>
           <div style={{ width: 14, height: 14, borderRadius: 7, background: t.accent }} />
           {profile.role} · {profile.location}
         </div>
         <div style={{ display: "flex", alignItems: "flex-start", marginTop: 24, fontSize: 132, fontWeight: 600, letterSpacing: -5, lineHeight: 1 }}>
           {profile.name}
-          <span style={{ fontSize: 34, letterSpacing: 0, color: t.accent, marginLeft: 12, marginTop: 8 }}>[1]</span>
+          <span style={{ fontSize: 34, letterSpacing: 0, color: t.accent, marginLeft: 12, marginTop: 8, textShadow: `0 0 18px ${t.accent}` }}>[1]</span>
         </div>
         <div style={{ marginTop: 36, fontSize: 38, lineHeight: 1.3, maxWidth: 940, color: t.fg }}>{profile.positioning}</div>
       </div>

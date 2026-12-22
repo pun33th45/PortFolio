@@ -5,28 +5,26 @@ import Experience from "@/components/Experience";
 import Contact, { Footer } from "@/components/Contact";
 import ChatLauncher from "@/components/ChatLauncher";
 import IntroGate from "@/components/intro/IntroGate";
-import DevToggle from "@/components/DevToggle";
-import { introScript } from "@/components/intro/introScript";
+import IntroCover from "@/components/intro/IntroCover";
+import { introRun, introScript } from "@/components/intro/introScript";
 
 export default function Home() {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: introScript }} />
-      {/* Static first frame of the intro (shown only while data-intro is play/run); the real page is underneath. */}
-      <div id="intro-cover" className="fixed inset-0 z-[55] items-end justify-end bg-paper p-5">
-        <button className="rounded-full border border-rule bg-paper/90 px-4 py-2 text-sm text-muted shadow-soft">Skip intro</button>
-      </div>
+      <IntroCover />
       <IntroGate />
       <Nav />
       <main>
         <Hero />
+        {/* Runs the intro as soon as the h1 above is parsed (see introScript.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: introRun }} />
         <Work />
         <Experience />
         <Contact />
       </main>
       <Footer />
       <ChatLauncher />
-      {process.env.NODE_ENV === "development" && <DevToggle />}
     </>
   );
 }
