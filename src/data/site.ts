@@ -247,8 +247,22 @@ export const certifications = [
   { title: "AI Fluency: Framework & Foundations", issuer: "Anthropic Skilljar" },
 ];
 
+// From the GitHub profile README (pun33th45/pun33th45) plus the project stacks above.
+// Laid out as the path a request takes through a system. Tool names are spelled the way the project
+// stacks spell them, so the Skills section can cite the projects that use each one.
+export const languages = ["Python", "TypeScript", "JavaScript", "Java"];
+
+export const stack: { layer: string; note: string; tools: string[] }[] = [
+  { layer: "Interface", note: "Where people use it", tools: ["Next.js", "React", "TypeScript", "Tailwind", "Vite", "shadcn/ui", "Streamlit", "Web Speech API"] },
+  { layer: "API", note: "Where requests land", tools: ["FastAPI", "Node.js", "Express", "Zod"] },
+  { layer: "Models & retrieval", note: "Where the answers come from", tools: ["LangChain", "LangGraph", "LlamaIndex", "Hugging Face", "PyTorch", "LegalBERT", "YOLOv8", "OpenCV", "Claude", "OpenAI API", "Gemini", "Groq"] },
+  { layer: "Data", note: "What it remembers", tools: ["PostgreSQL", "MongoDB", "Redis", "ChromaDB", "FAISS", "SQLite", "Prisma"] },
+  { layer: "Ship & test", note: "How it goes live and stays working", tools: ["Docker", "GitHub Actions", "Vercel", "Render", "Railway", "Firebase", "Linux", "Git", "Pytest", "Vitest", "Selenium", "TestNG", "Maven"] },
+];
+
 export const nav = [
   { id: "work", label: "Work" },
+  { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];

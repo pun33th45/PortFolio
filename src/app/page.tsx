@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Work from "@/components/Work";
+import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import IntroGate from "@/components/intro/IntroGate";
@@ -25,6 +26,7 @@ export default function Home() {
         {/* Runs the intro as soon as the h1 above is parsed (see introScript.ts). */}
         <script dangerouslySetInnerHTML={{ __html: introRun }} />
         <Work />
+        <Skills />
         <Experience />
       </main>
       <Contact />
