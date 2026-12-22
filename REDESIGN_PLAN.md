@@ -89,3 +89,4 @@ Near-black background with one subtle noise/grain texture and no grid, dots or g
 
 ## Progress
 - [x] Phase 1: repo + branch, data file, deletions, new layout/nav/hero/sections. Desktop height 11.2 → 4.6 screens; `/` first-load JS 168 → 103 kB.
+- [x] Phase 2 (re-scoped 2026-12-22): projects cut to the 6 you specified (ChronoLegal featured). Archive section and filter code removed. Case-study cards, native <dialog> expanded view with pipeline diagram, DevInsight screenshots, QA internship and Selenium card linked both ways. Desktop 5.0 screens.

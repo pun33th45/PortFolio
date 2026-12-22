@@ -1,4 +1,4 @@
-import { certifications, experience, profile, toolbox } from "@/data/site";
+import { certifications, experience, profile, projects, toolbox } from "@/data/site";
 import { SectionHeading } from "./ui";
 
 export default function Experience() {
@@ -9,13 +9,18 @@ export default function Experience() {
       <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
         <ol className="relative border-l border-rule">
           {experience.map((e) => (
-            <li key={e.title} className="relative pb-8 pl-6 last:pb-0">
+            <li key={e.id} id={`exp-${e.id}`} className="relative pb-8 pl-6 last:pb-0">
               <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full border border-accent bg-ink" aria-hidden="true" />
               <p className="font-mono text-xs text-muted">{e.when}</p>
               <h3 className="mt-1 font-semibold">
                 {e.title} <span className="font-normal text-muted">at {e.org}</span>
               </h3>
               <p className="mt-1 text-fg/85">{e.line}</p>
+              {e.projectId && (
+                <a href={`#project-${e.projectId}`} className="mt-1 inline-block text-sm text-muted underline decoration-rule underline-offset-4 hover:text-fg">
+                  Related project: {projects.find((p) => p.id === e.projectId)?.title}
+                </a>
+              )}
             </li>
           ))}
         </ol>

@@ -18,14 +18,15 @@ export function Tags({ tags }: { tags: string[] }) {
 }
 
 export function ProjectLinks({ p }: { p: Project }) {
-  const repos = [p.links.github ?? []].flat();
+  const { github, live, video, demo } = p.links;
   const links = [
-    ...repos.map((href, i) => ({ href, label: repos.length > 1 ? `GitHub ${i + 1}` : "GitHub" })),
-    ...(p.links.demo ? [{ href: p.links.demo, label: "Live demo" }] : []),
-    ...(p.links.video ? [{ href: p.links.video, label: "Video" }] : []),
-  ];
+    { href: github, label: "GitHub" },
+    live && { href: live, label: "Live site" },
+    demo && { href: demo, label: "Live demo" },
+    video && { href: video, label: "Demo video" },
+  ].filter((l): l is { href: string; label: string } => Boolean(l));
   return (
-    <ul className="flex gap-4 text-sm">
+    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
       {links.map((l) => (
         <li key={l.href}>
           <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-4 hover:underline">
@@ -35,5 +36,24 @@ export function ProjectLinks({ p }: { p: Project }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** The architecture diagram: an ordered pipeline, because the steps really are a sequence. */
+export function Pipeline({ steps, label }: { steps: string[]; label: string }) {
+  return (
+    <ol aria-label={label} className="relative space-y-3 border-l border-rule pl-5">
+      {steps.map((s, i) => (
+        <li key={s} className="relative text-sm leading-snug text-fg/90">
+          <span
+            aria-hidden="true"
+            className="absolute -left-[1.6rem] top-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-accent/70 bg-ink font-mono text-[9px] text-accent"
+          >
+            {i + 1}
+          </span>
+          {s}
+        </li>
+      ))}
+    </ol>
   );
 }
