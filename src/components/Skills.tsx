@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { languages, projects, stack } from "@/data/site";
-import { SectionHeading } from "./ui";
+import { projects, skillRows } from "@/data/site";
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -12,19 +11,36 @@ function usedIn(skill: string) {
   return projects.flatMap((p, i) => (p.stack.some((s) => re.test(s)) ? [{ p, n: num(i) }] : []));
 }
 
-const chip =
-  "rounded-full border px-2.5 py-1 font-mono text-xs transition-colors motion-reduce:transition-none";
+// Logo paths (src/data/logos.ts, ~20 kB gzip) load after the page is interactive; until then the slot stays empty.
+function Logo({ skill, logos }: { skill: string; logos: Record<string, string> | null }) {
+  if (!logos) return <span aria-hidden="true" className="h-4 w-4" />;
+  const path = logos[skill];
+  if (!path)
+    return (
+      <span aria-hidden="true" className="grid h-4 w-4 place-items-center rounded-sm border border-current text-[9px] font-semibold leading-none">
+        {skill[0]}
+      </span>
+    );
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+      <path d={path} />
+    </svg>
+  );
+}
 
 /**
- * Skills as a pipeline: five stages joined by a line with a travelling pulse (down the side on mobile).
- * Hovering, focusing or tapping a chip highlights the project rows that use it (data-lit, see globals.css)
- * and names them in the line below, which matters when the rows are off screen.
+ * Skills as two logo rows scrolling in opposite directions (CSS only, see .loop in globals.css).
+ * Hovering, focusing or tapping a chip highlights the project rows that use it (data-lit) and names them below.
  */
 export default function Skills() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
-  const [open, setOpen] = useState<string[]>([]);
+  const [logos, setLogos] = useState<Record<string, string> | null>(null);
   const active = hovered ?? pinned;
+
+  useEffect(() => {
+    import("@/data/logos").then((m) => setLogos(m.logos));
+  }, []);
   const uses = active ? usedIn(active) : [];
 
   useEffect(() => {
@@ -34,75 +50,57 @@ export default function Skills() {
   }, [active]);
 
   // A render function, not a component: a component declared here would remount on every hover and lose focus.
-  const chipFor = (skill: string) => (
+  // The second copy of each list exists only to close the loop, so it is hidden from assistive tech and the tab order.
+  const chipFor = (skill: string, copy: boolean) => (
     <li key={skill}>
       <button
         type="button"
+        tabIndex={copy ? -1 : undefined}
         aria-pressed={pinned === skill}
         onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(skill)}
         onPointerLeave={() => setHovered(null)}
         onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHovered(skill)}
         onBlur={() => setHovered(null)}
         onClick={() => setPinned(pinned === skill ? null : skill)}
-        className={`${chip} ${active === skill ? "border-accent text-accent" : "border-rule bg-surface text-fg/85 hover:border-accent/60"}`}
+        className={`flex items-center gap-2 whitespace-nowrap rounded-full border bg-surface px-3 py-1.5 text-sm transition duration-200 motion-reduce:transition-none ${
+          active === skill ? "scale-105 border-accent text-accent" : "border-rule text-fg/85 hover:scale-105 hover:border-accent hover:text-accent"
+        }`}
       >
+        <Logo skill={skill} logos={logos} />
         {skill}
       </button>
     </li>
   );
 
   return (
-    <section id="skills" className="mx-auto max-w-page px-5 py-10 sm:px-8 md:py-14">
-      <SectionHeading
-        title="Skills"
-        intro={`${languages.slice(0, -1).join(", ")} and ${languages.at(-1)}, across every stage of the pipeline. Hover or tap a skill to see which projects use it.`}
-      />
+    <section id="skills" className="mx-auto max-w-page px-5 py-10 sm:px-8">
+      <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Skills</h2>
 
-      <div className="relative">
-        {/* The pipeline line and its pulse: across the top on desktop, down the side on mobile. */}
-        <div aria-hidden="true" className="absolute bottom-2 left-[5px] top-2 w-px bg-rule md:bottom-auto md:left-0 md:right-0 md:top-[5px] md:h-px md:w-auto">
-          {/* The track spans the line; moving it by 100% of its own size carries the dot end to end (transform only). */}
-          <span className="pipe-track absolute inset-0">
-            <span className="absolute -left-[2.5px] -top-[2.5px] h-1.5 w-1.5 rounded-full bg-accent shadow-glow" />
-          </span>
-        </div>
-
-        <ol className="grid gap-5 pl-6 md:grid-cols-5 md:gap-6 md:pl-0 md:pt-7">
-          {stack.map((s, i) => {
-            const expanded = open.includes(s.stage);
-            return (
-              <li key={s.stage} className="relative">
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-6 top-1 h-[11px] w-[11px] rounded-full border border-accent md:-top-7 md:left-0 ${i === 0 ? "bg-accent" : "bg-paper"}`}
-                />
-                <h3 className="text-sm font-semibold">{s.stage}</h3>
-                <ul className="mt-2 flex flex-wrap gap-1.5">
-                  {s.key.map(chipFor)}
-                  {expanded && s.more.map(chipFor)}
-                  {s.more.length > 0 && (
-                    <li>
-                      <button
-                        type="button"
-                        aria-expanded={expanded}
-                        aria-label={expanded ? `Show fewer ${s.stage} skills` : `Show ${s.more.length} more ${s.stage} skills`}
-                        onClick={() => setOpen(expanded ? open.filter((x) => x !== s.stage) : [...open, s.stage])}
-                        className={`${chip} border-dashed border-rule text-muted hover:text-fg`}
-                      >
-                        {expanded ? "less" : `+${s.more.length}`}
-                      </button>
-                    </li>
-                  )}
+      <div className="mt-5 space-y-3">
+        {skillRows.map((row, r) => (
+          <div
+            key={row.label}
+            role="group"
+            aria-label={row.label}
+            className="loop py-1"
+            data-dir={r % 2 ? "right" : "left"}
+            // About 2.4s per chip keeps both rows moving at a similar speed despite different lengths.
+            style={{ "--dur": `${row.skills.length * 2.4}s` } as React.CSSProperties}
+          >
+            <div className="loop-track">
+              {[false, true].map((copy) => (
+                <ul key={String(copy)} aria-hidden={copy || undefined} className={`loop-list flex gap-2.5 pr-2.5 ${copy ? "loop-copy" : ""}`}>
+                  {row.skills.map((s) => chipFor(s, copy))}
                 </ul>
-              </li>
-            );
-          })}
-        </ol>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
 
-      <p aria-live="polite" className="mt-5 min-h-[1.5rem] text-sm text-muted">
+      <p aria-live="polite" className="mt-4 min-h-[1.5rem] text-sm text-muted">
         {!active
-          ? "Each chip lights up the projects that use it."
+          ? "Hover or tap a skill to see which projects use it."
           : uses.length
             ? <>
                 <span className="text-fg">{active}</span> is used in{" "}

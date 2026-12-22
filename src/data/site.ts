@@ -14,6 +14,8 @@ export const profile = {
   capstone: "Capstone: ParkMate, a peer-to-peer parking app",
   location: "Hyderabad, India",
   email: "puneethraaaj@gmail.com",
+  // Formspree endpoint for the contact form (the form ID is public by design).
+  contactForm: "https://formspree.io/f/mkoyzkgb",
   resume: "/resume.pdf", // TODO(puneeth): make sure the PDF is current
   // TODO(puneeth): confirm the production domain.
   siteUrl: "https://puneeth-dev.vercel.app",
@@ -219,17 +221,19 @@ export const experience: TimelineItem[] = [
   },
 ];
 
-// The Skills pipeline. Tools from the 6 projects, Git and Linux, plus the GitHub README tools Puneeth chose to keep.
-// `key` chips always show (max ~5); `more` opens in place. Names are spelled as the project stacks spell them,
-// so a chip can find the projects that use it.
+// The Skills logo loop. Only tools from the 6 projects, Git and Linux, plus the GitHub README tools Puneeth chose to keep.
+// Names are spelled as the project stacks spell them, so a chip can find the projects that use it.
 export const languages = ["Python", "TypeScript", "JavaScript", "Java"];
 
-export const stack: { stage: string; key: string[]; more: string[] }[] = [
-  { stage: "Interface", key: ["Next.js", "React", "TypeScript", "Tailwind", "Streamlit"], more: ["Vite", "Web Speech API", "shadcn/ui"] },
-  { stage: "API", key: ["FastAPI", "Node.js", "Express", "Zod"], more: [] },
-  { stage: "Models & retrieval", key: ["LangChain", "LegalBERT", "YOLOv8", "Claude", "Gemini"], more: ["Groq", "OpenCV", "LangGraph", "Hugging Face", "PyTorch", "OpenAI API"] },
-  { stage: "Data", key: ["PostgreSQL", "ChromaDB", "FAISS", "Redis", "MongoDB"], more: ["SQLite", "Prisma"] },
-  { stage: "Ship & test", key: ["Docker", "Selenium", "Pytest", "Git", "Linux"], more: ["Vitest", "TestNG", "Maven", "Vercel", "Render", "Railway", "Firebase"] },
+export const skillRows: { label: string; skills: string[] }[] = [
+  {
+    label: "AI and ML",
+    skills: ["Python", "LangChain", "LangGraph", "FAISS", "ChromaDB", "LegalBERT", "Hugging Face", "PyTorch", "YOLOv8", "OpenCV", "Claude", "OpenAI API", "Gemini", "Groq", "Streamlit"],
+  },
+  {
+    label: "Build and ship",
+    skills: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind", "shadcn/ui", "Vite", "Web Speech API", "Node.js", "Express", "FastAPI", "Zod", "PostgreSQL", "MongoDB", "SQLite", "Redis", "Prisma", "Docker", "Selenium", "Pytest", "Vitest", "TestNG", "Maven", "Java", "Git", "Linux", "Vercel", "Render", "Railway", "Firebase"],
+  },
 ];
 
 export const nav = [

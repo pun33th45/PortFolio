@@ -1,7 +1,7 @@
 // The chat's knowledge base: chunks generated from src/data/site.ts, so the chat can only
 // know what the site says. Retrieval is BM25 keyword scoring, in-process.
 // ponytail: ~10 chunks, so no embeddings or vector DB. Swap in embeddings if content grows past a few hundred chunks.
-import { experience, languages, profile, projects, socials, stack } from "@/data/site";
+import { experience, languages, profile, projects, skillRows, socials } from "@/data/site";
 
 export interface Chunk {
   id: string;
@@ -38,7 +38,7 @@ export const chunks: Chunk[] = [
     id: "skills",
     title: "Skills and tools",
     href: "#skills",
-    text: `Skills. Languages: ${languages.join(", ")}. ${stack.map((s) => `${s.stage}: ${[...s.key, ...s.more].join(", ")}`).join(". ")}.`,
+    text: `Skills. Languages: ${languages.join(", ")}. ${skillRows.map((r) => `${r.label}: ${r.skills.join(", ")}`).join(". ")}.`,
   },
   ...projects.map((p) => ({
     id: `project-${p.id}`,

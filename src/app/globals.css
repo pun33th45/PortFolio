@@ -118,11 +118,6 @@ html[data-intro="run"] .hero-rest { transform: translateY(18px); transition: non
   html[data-intro="reduced"] #top { animation: hero-fade 300ms ease-out !important; }
 }
 
-/* Hero network: the static SVG shows only under reduced motion; otherwise HeroNetwork's canvas draws it. */
-@media (prefers-reduced-motion: no-preference) {
-  .net-static { visibility: hidden; }
-}
-
 /* Project index: entrance (ProjectIndex sets data-reveal) and Skills highlighting (data-skill / data-lit). */
 .project-row { transition: opacity 0.25s ease; }
 .project-index[data-reveal="armed"] .project-row { opacity: 0; transform: translateY(14px); }
@@ -134,9 +129,25 @@ html[data-intro="run"] .hero-rest { transform: translateY(18px); transition: non
 .project-row[data-lit] .row-name { color: rgb(var(--c-accent)); }
 .project-row[data-lit] .row-sweep { transform: scaleX(1); }
 
-/* Skills pipeline: a pulse travels along the line (across on desktop, down on mobile). */
-.pipe-track { animation: pipe-y 3.2s linear infinite; }
-@keyframes pipe-y { from { transform: translateY(0); } to { transform: translateY(100%); } }
-@keyframes pipe-x { from { transform: translateX(0); } to { transform: translateX(100%); } }
-@media (min-width: 768px) { .pipe-track { animation-name: pipe-x; } }
-@media (prefers-reduced-motion: reduce) { .pipe-track { display: none; } }
+/* Skills logo loop: each track holds its list twice, so sliding by -50% loops seamlessly.
+   Hover, a pinned chip or keyboard focus stops it; keyboard focus and reduced motion show a static wrapped grid. */
+.loop { overflow-x: clip; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.loop-track { display: flex; width: max-content; animation: loop var(--dur, 60s) linear infinite; }
+.loop[data-dir="right"] .loop-track { animation-direction: reverse; }
+.loop:hover .loop-track, .loop:has([aria-pressed="true"]) .loop-track { animation-play-state: paused; }
+@keyframes loop { to { transform: translateX(-50%); } }
+.loop:has(:focus-visible) { mask-image: none; }
+.loop:has(:focus-visible) .loop-track { animation: none; width: auto; }
+.loop:has(:focus-visible) .loop-list { flex-wrap: wrap; }
+.loop:has(:focus-visible) .loop-copy { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .loop { mask-image: none; }
+  .loop-track { animation: none; width: auto; }
+  .loop-list { flex-wrap: wrap; }
+  .loop-copy { display: none; }
+}
+
+/* Contact form: the check draws itself once the message is sent. */
+.check-draw { stroke-dasharray: 30; stroke-dashoffset: 30; animation: check-draw 0.5s ease-out 0.15s forwards; }
+@keyframes check-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .check-draw { animation: none; stroke-dashoffset: 0; } }

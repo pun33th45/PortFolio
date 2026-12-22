@@ -109,3 +109,10 @@ Projects are a numbered index (01–06) with a hover preview on desktop and tap-
 - Skills is a 5-stage pipeline with chips that highlight the Work rows using them.
 - Certifications and the Resume button removed; availability reads "Open to AI/ML roles".
 - Page height: 2835px at 1280, 3524px at 375.
+
+## Round: contact form, orb / dot grid hero, logo-loop skills
+- Contact form (ContactForm.tsx) posts to Formspree (`profile.contactForm`) with fetch; honeypot `_gotcha`, `_subject` with the name.
+- Hero art (HeroArt.tsx): React Bits Orb (default) or Dot Grid (`?hero=dots`), each a lazy chunk (~5 kB gzip) loaded after first paint/intro. **Waiting on the pick, then delete the other component and the switch.**
+- Neural network canvas and SVG deleted.
+- Skills: two CSS logo loops; logo paths generated into src/data/logos.ts by `node scripts/gen-logos.mjs` (simple-icons is a devDependency) and lazy-loaded (~20 kB gzip).
+- Page height: 2956px at 1280, 3509px at 375.
