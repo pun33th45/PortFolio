@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Work from "@/components/Work";
 import Experience from "@/components/Experience";
 import Contact, { Footer } from "@/components/Contact";
+import ChatLauncher from "@/components/ChatLauncher";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <ChatLauncher />
     </>
   );
 }
