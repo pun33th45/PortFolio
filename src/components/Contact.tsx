@@ -8,6 +8,7 @@ export default function Contact() {
         <h2 className="max-w-4xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
           Building something with AI? Let&apos;s talk.
         </h2>
+        <p className="mt-2 text-muted">{profile.availability}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a href={`mailto:${profile.email}`} className="text-fg/90 underline-offset-4 hover:underline">{profile.email}</a>
           {socials.map((s) => (

@@ -102,3 +102,10 @@ SpotlightCard (project cards), JellyRadio (Work filter, `area` in site.ts), Magn
 ## Shorter site (index layout)
 
 Projects are a numbered index (01–06) with a hover preview on desktop and tap-to-expand on mobile; the case-study dialogs are unchanged. Removed the ScrollExpand section, filter, card grid and Toolbox. Contact and footer merged. Section padding halved. ChronoLegal video cropped to the app (no browser bar, taskbar or watermark). Chat launcher is a small "Ask AI" pill.
+
+## Round: live network, linked rows, pipeline skills
+- Hero network is a Canvas 2D animation (HeroNetwork.tsx): draw-in, pulses, cursor routing, click wave; static SVG under reduced motion; paused off-screen/hidden tab.
+- Project rows link straight to GitHub; previews, case-study dialogs and public/projects media removed.
+- Skills is a 5-stage pipeline with chips that highlight the Work rows using them.
+- Certifications and the Resume button removed; availability reads "Open to AI/ML roles".
+- Page height: 2835px at 1280, 3524px at 375.

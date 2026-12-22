@@ -1,4 +1,4 @@
-import { certifications, experience, profile, projects } from "@/data/site";
+import { experience, profile, projects } from "@/data/site";
 import { SectionHeading } from "./ui";
 
 export default function Experience() {
@@ -25,20 +25,10 @@ export default function Experience() {
           ))}
         </ol>
 
-        <div className="space-y-5">
-          <div>
-            <h3 className="font-semibold">Education</h3>
-            <p className="mt-1 text-fg/85">{profile.education}</p>
-            <p className="mt-1 text-sm text-muted">{profile.capstone}</p>
-          </div>
-          <div>
-            <h3 className="font-semibold">Certifications</h3>
-            <ul className="mt-1 space-y-1 text-fg/85">
-              {certifications.map((c) => (
-                <li key={c.title}>{c.title} <span className="text-muted">({c.issuer})</span></li>
-              ))}
-            </ul>
-          </div>
+        <div>
+          <h3 className="font-semibold">Education</h3>
+          <p className="mt-1 text-fg/85">{profile.education}</p>
+          <p className="mt-1 text-sm text-muted">{profile.capstone}</p>
         </div>
       </div>
     </section>

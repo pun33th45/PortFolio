@@ -1,7 +1,7 @@
 import { profile, socials } from "@/data/site";
 import MagnetJs from "./reactbits/Magnet";
 import { loose } from "./reactbits/loose";
-import StaticNetwork from "./StaticNetwork";
+import HeroNetwork from "./HeroNetwork";
 
 const Magnet = loose(MagnetJs);
 // A small pull: the buttons drift at most 8px toward the pointer (off for touch and reduced motion).
@@ -32,7 +32,7 @@ export default function Hero() {
     <div className="relative isolate overflow-hidden">
       <div className="aura" aria-hidden="true"><span /></div>
       <section id="top" className="relative mx-auto flex min-h-[100svh] max-w-page flex-col justify-center px-5 pb-12 pt-20 sm:px-8">
-        <StaticNetwork className="hero-rest pointer-events-none absolute right-0 top-1/2 -z-10 w-[85%] max-w-[560px] -translate-y-1/2 opacity-25 lg:right-8 lg:w-[45%] lg:opacity-100" style={d(200)} />
+        <HeroNetwork className="hero-rest pointer-events-none absolute right-0 top-1/2 -z-10 w-[85%] max-w-[560px] -translate-y-1/2 opacity-25 lg:right-8 lg:w-[45%] lg:opacity-100" style={d(200)} />
 
         <p className="hero-rest flex w-fit items-center gap-2 rounded-full border border-rule bg-paper/70 px-3 py-1 text-sm text-muted shadow-soft" style={d(0)}>
           <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
@@ -76,7 +76,6 @@ export default function Hero() {
             </li>
           ))}
           <li><a href={`mailto:${profile.email}`} className="hover:text-fg">Email</a></li>
-          <li><a href={profile.resume} className="hover:text-fg">Resume (PDF)</a></li>
         </ul>
       </section>
     </div>

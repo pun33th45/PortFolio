@@ -1,5 +1,5 @@
-// The hero network, drawn for the light theme: thin ink lines, accent nodes.
-// Server-rendered and static; the intro's "network" variant reuses LAYERS/nodes geometry.
+// The hero network geometry, and its static SVG (shown under reduced motion; HeroNetwork animates it).
+// Server-rendered and static.
 export const LAYERS = [4, 6, 6, 3];
 export const W = 520;
 export const H = 420;

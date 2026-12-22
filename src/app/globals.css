@@ -118,3 +118,25 @@ html[data-intro="run"] .hero-rest { transform: translateY(18px); transition: non
   html[data-intro="reduced"] #top { animation: hero-fade 300ms ease-out !important; }
 }
 
+/* Hero network: the static SVG shows only under reduced motion; otherwise HeroNetwork's canvas draws it. */
+@media (prefers-reduced-motion: no-preference) {
+  .net-static { visibility: hidden; }
+}
+
+/* Project index: entrance (ProjectIndex sets data-reveal) and Skills highlighting (data-skill / data-lit). */
+.project-row { transition: opacity 0.25s ease; }
+.project-index[data-reveal="armed"] .project-row { opacity: 0; transform: translateY(14px); }
+.project-index[data-reveal="in"] .project-row {
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: calc(var(--i) * 70ms);
+}
+#work[data-skill] .project-row:not([data-lit]) { opacity: 0.35; }
+.project-row[data-lit] .row-name { color: rgb(var(--c-accent)); }
+.project-row[data-lit] .row-sweep { transform: scaleX(1); }
+
+/* Skills pipeline: a pulse travels along the line (across on desktop, down on mobile). */
+.pipe-track { animation: pipe-y 3.2s linear infinite; }
+@keyframes pipe-y { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@keyframes pipe-x { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@media (min-width: 768px) { .pipe-track { animation-name: pipe-x; } }
+@media (prefers-reduced-motion: reduce) { .pipe-track { display: none; } }

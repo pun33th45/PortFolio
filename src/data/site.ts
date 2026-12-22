@@ -8,8 +8,7 @@ export const profile = {
   positioning: "I build AI systems that show their evidence: retrieval (RAG), voice agents and computer vision.",
   positioningAccent: "evidence", // this one word is set in the serif italic
   // One value drives every availability mention on the site.
-  // TODO(puneeth): confirm this wording.
-  availability: "Open to internships now and full-time AI/ML roles from June 2027",
+  availability: "Open to AI/ML roles",
   education: "B.Tech Computer Science (AI & ML specialization), Sreyas Institute. Final year, graduating May 2027",
   // Shown as one line under Education. TODO(puneeth): add "won" or "presented at the college expo", whichever is true.
   capstone: "Capstone: ParkMate, a peer-to-peer parking app",
@@ -40,8 +39,6 @@ export interface Project {
   proof: string;
   /** 3–4 stack tags for the index row; the full stack is in the case study. */
   tags: string[];
-  /** 16:10 hover preview. Clean app screenshot only: no OS taskbar, browser chrome or watermark. */
-  preview?: string;
   /** The problem (case studies) or a plain description of what it is. */
   problem: string;
   /** Pipeline steps, in order. Drawn as the architecture diagram. */
@@ -54,16 +51,11 @@ export interface Project {
   caption?: string;
   stack: string[];
   links: { github: string; live?: string; video?: string; demo?: string };
-  screenshots?: { src: string; alt: string }[];
-  /** Self-hosted demo video for the expanded view. */
-  media?: { src: string; poster: string; caption: string };
 }
 
 const gh = (repo: string) => `https://github.com/pun33th45/${repo}`;
 
 /** The only projects on the site, in display order (numbered 01–06 in the index). */
-// TODO(puneeth): send clean 16:10 app screenshots (no taskbar, browser bar or watermark) for Voice Check-In,
-// Road Obstacle Detection, n8n Workflow Generator and Selenium. Until then their hover preview is a typographic card.
 export const projects: Project[] = [
   {
     id: "chronolegal",
@@ -71,7 +63,6 @@ export const projects: Project[] = [
     tagline: "AI legal research assistant",
     proof: "Recall@10 0.643 vs 0.562 BM25",
     tags: ["LegalBERT", "ChromaDB", "FastAPI", "Groq"],
-    preview: "/projects/chronolegal/preview.jpg",
     problem:
       "Court judgments are long and hard to search. Finding the passage that answers a question means reading the whole document.",
     pipeline: [
@@ -99,14 +90,6 @@ export const projects: Project[] = [
       video: `${gh("chronolegal")}#demo-video`,
       // TODO(puneeth): confirm the live site works end to end. On 2026-12-22 the homepage loaded (HTTP 200, title "ChronoLegal").
       live: "https://chronolegal.vercel.app",
-    },
-    // Re-encoded from the repo's video and cropped to the app (1280x552): the browser bar, Windows taskbar and
-    // "Activate Windows" watermark are cut out, so no frame shows them. The Google account chooser (5.8–11.9 s) was cut out
-    // because it showed a third party's email address. TODO(puneeth): add captions (demo.vtt) if you have a transcript.
-    media: {
-      src: "/projects/chronolegal/demo.mp4",
-      poster: "/projects/chronolegal/demo-poster.jpg",
-      caption: "Demo: uploading a judgment, then asking questions with cited answers (3 min).",
     },
   },
   {
@@ -140,7 +123,6 @@ export const projects: Project[] = [
     tagline: "RAG developer assistant",
     proof: "Ask questions about any codebase",
     tags: ["LangChain", "FAISS", "Gemini", "FastAPI"],
-    preview: "/projects/devinsight/preview.jpg",
     problem: "Understanding an unfamiliar codebase takes hours.",
     pipeline: [
       "Upload a zip or source files",
@@ -154,11 +136,6 @@ export const projects: Project[] = [
     results: ["Dockerized backend", "GitHub Actions CI", "API-key-safe error handling"],
     stack: ["Python", "FastAPI", "LangChain", "FAISS", "Gemini", "React", "Vite", "Tailwind"],
     links: { github: gh("RAG-Based-Developer-Assistant") },
-    screenshots: [
-      { src: "/projects/devinsight/upload.png", alt: "DevInsight upload screen for a zip or source files" },
-      { src: "/projects/devinsight/chat.png", alt: "DevInsight answering \"Explain this project\" from 7 indexed files" },
-      { src: "/projects/devinsight/results.png", alt: "DevInsight answer with the retrieved context shown" },
-    ],
   },
   {
     id: "road-obstacles",
@@ -242,22 +219,17 @@ export const experience: TimelineItem[] = [
   },
 ];
 
-export const certifications = [
-  { title: "Understanding Agentic AI", issuer: "AgentAcademy.ai" },
-  { title: "AI Fluency: Framework & Foundations", issuer: "Anthropic Skilljar" },
-];
-
-// From the GitHub profile README (pun33th45/pun33th45) plus the project stacks above.
-// Laid out as the path a request takes through a system. Tool names are spelled the way the project
-// stacks spell them, so the Skills section can cite the projects that use each one.
+// The Skills pipeline. Tools from the 6 projects, Git and Linux, plus the GitHub README tools Puneeth chose to keep.
+// `key` chips always show (max ~5); `more` opens in place. Names are spelled as the project stacks spell them,
+// so a chip can find the projects that use it.
 export const languages = ["Python", "TypeScript", "JavaScript", "Java"];
 
-export const stack: { layer: string; note: string; tools: string[] }[] = [
-  { layer: "Interface", note: "Where people use it", tools: ["Next.js", "React", "TypeScript", "Tailwind", "Vite", "shadcn/ui", "Streamlit", "Web Speech API"] },
-  { layer: "API", note: "Where requests land", tools: ["FastAPI", "Node.js", "Express", "Zod"] },
-  { layer: "Models & retrieval", note: "Where the answers come from", tools: ["LangChain", "LangGraph", "LlamaIndex", "Hugging Face", "PyTorch", "LegalBERT", "YOLOv8", "OpenCV", "Claude", "OpenAI API", "Gemini", "Groq"] },
-  { layer: "Data", note: "What it remembers", tools: ["PostgreSQL", "MongoDB", "Redis", "ChromaDB", "FAISS", "SQLite", "Prisma"] },
-  { layer: "Ship & test", note: "How it goes live and stays working", tools: ["Docker", "GitHub Actions", "Vercel", "Render", "Railway", "Firebase", "Linux", "Git", "Pytest", "Vitest", "Selenium", "TestNG", "Maven"] },
+export const stack: { stage: string; key: string[]; more: string[] }[] = [
+  { stage: "Interface", key: ["Next.js", "React", "TypeScript", "Tailwind", "Streamlit"], more: ["Vite", "Web Speech API", "shadcn/ui"] },
+  { stage: "API", key: ["FastAPI", "Node.js", "Express", "Zod"], more: [] },
+  { stage: "Models & retrieval", key: ["LangChain", "LegalBERT", "YOLOv8", "Claude", "Gemini"], more: ["Groq", "OpenCV", "LangGraph", "Hugging Face", "PyTorch", "OpenAI API"] },
+  { stage: "Data", key: ["PostgreSQL", "ChromaDB", "FAISS", "Redis", "MongoDB"], more: ["SQLite", "Prisma"] },
+  { stage: "Ship & test", key: ["Docker", "Selenium", "Pytest", "Git", "Linux"], more: ["Vitest", "TestNG", "Maven", "Vercel", "Render", "Railway", "Firebase"] },
 ];
 
 export const nav = [
