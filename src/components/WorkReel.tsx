@@ -38,7 +38,7 @@ export default function WorkReel() {
       holdDistance={0.25}
       overlayScrim={0.55}
     >
-      <p className="text-2xl font-semibold tracking-tight text-white sm:text-5xl">{projects.length} projects</p>
+      <p className="text-2xl font-semibold tracking-tight text-white sm:text-5xl">Projects</p>
       <p className="mt-3 max-w-xl text-lg text-white/80">{projects.map((p) => p.title).join(", ")}.</p>
       <a href="#work-list" className="mt-6 rounded-full bg-accent px-6 py-3 font-medium text-on-accent transition hover:shadow-glow">
         See the projects
