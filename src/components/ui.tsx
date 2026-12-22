@@ -2,7 +2,7 @@ import type { Project } from "@/data/site";
 
 export function SectionHeading({ title, intro }: { title: string; intro?: string }) {
   return (
-    <div className="mb-10 max-w-2xl">
+    <div className="mb-6 max-w-2xl">
       <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
       {intro && <p className="mt-3 text-muted">{intro}</p>}
     </div>

@@ -1,7 +1,7 @@
 // The chat's knowledge base: chunks generated from src/data/site.ts, so the chat can only
 // know what the site says. Retrieval is BM25 keyword scoring, in-process.
 // ponytail: ~10 chunks, so no embeddings or vector DB. Swap in embeddings if content grows past a few hundred chunks.
-import { certifications, experience, profile, projects, socials, toolbox } from "@/data/site";
+import { certifications, experience, profile, projects, socials } from "@/data/site";
 
 export interface Chunk {
   id: string;
@@ -41,10 +41,10 @@ export const chunks: Chunk[] = [
     text: `Certifications: ${certifications.map((c) => `${c.title} (${c.issuer})`).join("; ")}.`,
   },
   {
-    id: "toolbox",
+    id: "skills",
     title: "Skills and tools",
-    href: "#experience",
-    text: `Skills and tools: ${toolbox.map((t) => `${t.group}: ${t.items.join(", ")}`).join(". ")}.`,
+    href: "#work",
+    text: `Skills and tools used across his projects: ${[...new Set(projects.flatMap((p) => p.stack))].join(", ")}.`,
   },
   ...projects.map((p) => ({
     id: `project-${p.id}`,
@@ -57,7 +57,7 @@ export const chunks: Chunk[] = [
       ...(p.notes ?? []),
       p.metrics && `Results: ${p.metrics.map((m) => `${m.value} ${m.label}`).join("; ")}. ${p.caption ?? ""}`,
       p.results && `Results: ${p.results.join("; ")}.`,
-      `Key result: ${p.keyResult}.`,
+      `Key result: ${p.proof}.`,
       `Stack: ${p.stack.join(", ")}.`,
       `Links: ${Object.values(p.links).filter(Boolean).join(", ")}.`,
     ].filter(Boolean).join("\n"),

@@ -98,3 +98,7 @@ Near-black background with one subtle noise/grain texture and no grid, dots or g
 ## React Bits components (dark)
 
 SpotlightCard (project cards), JellyRadio (Work filter, `area` in site.ts), Magnet (hero CTAs), ScrollExpand (desktop-only ChronoLegal preview, hidden under reduced motion), BranchedMenu (Toolbox, links skills to projects), StarBorder (chat launcher, hover only), SourceStack (sources under each chat answer, also when offline), ContextMeter (chat memory, last 8 messages). Sources in `src/components/reactbits/`; local edits are noted at the top of each file.
+
+## Shorter site (index layout)
+
+Projects are a numbered index (01–06) with a hover preview on desktop and tap-to-expand on mobile; the case-study dialogs are unchanged. Removed the ScrollExpand section, filter, card grid and Toolbox. Contact and footer merged. Section padding halved. ChronoLegal video cropped to the app (no browser bar, taskbar or watermark). Chat launcher is a small "Ask AI" pill.

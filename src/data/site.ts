@@ -8,8 +8,8 @@ export const profile = {
   positioning: "I build AI systems that show their evidence: retrieval (RAG), voice agents and computer vision.",
   positioningAccent: "evidence", // this one word is set in the serif italic
   // One value drives every availability mention on the site.
-  // TODO(puneeth): confirm wording.
-  availability: "Open to full-time AI/ML and full-stack roles, available immediately",
+  // TODO(puneeth): confirm this wording.
+  availability: "Open to internships now and full-time AI/ML roles from June 2027",
   education: "B.Tech Computer Science (AI & ML specialization), Sreyas Institute. Final year, graduating May 2027",
   // Shown as one line under Education. TODO(puneeth): add "won" or "presented at the college expo", whichever is true.
   capstone: "Capstone: ParkMate, a peer-to-peer parking app",
@@ -34,18 +34,20 @@ export interface Metric {
 export interface Project {
   id: string;
   title: string;
+  /** One line under the name in the project index. */
   tagline: string;
-  size: "featured" | "standard" | "small";
-  /** Filter group in the Work section. */
-  area: (typeof areas)[number];
+  /** The one key result or proof, shown in cyan in the index. Only facts from the repo; never invent. */
+  proof: string;
+  /** 3–4 stack tags for the index row; the full stack is in the case study. */
+  tags: string[];
+  /** 16:10 hover preview. Clean app screenshot only: no OS taskbar, browser chrome or watermark. */
+  preview?: string;
   /** The problem (case studies) or a plain description of what it is. */
   problem: string;
   /** Pipeline steps, in order. Drawn as the architecture diagram. */
   pipeline: string[];
   /** Extra approach details that don't fit in a pipeline step. */
   notes?: string[];
-  /** The one result shown on the compact (mobile) card. */
-  keyResult: string;
   /** Concrete outcomes. Only facts from the repo; never invent. */
   results?: string[];
   metrics?: Metric[];
@@ -57,20 +59,19 @@ export interface Project {
   media?: { src: string; poster: string; caption: string };
 }
 
-/** Work filter groups, in display order. */
-export const areas = ["Retrieval", "Voice", "Vision", "Automation", "Testing"] as const;
-
 const gh = (repo: string) => `https://github.com/pun33th45/${repo}`;
 
-/** The only projects on the site, in display order. The first one is featured. */
+/** The only projects on the site, in display order (numbered 01–06 in the index). */
+// TODO(puneeth): send clean 16:10 app screenshots (no taskbar, browser bar or watermark) for Voice Check-In,
+// Road Obstacle Detection, n8n Workflow Generator and Selenium. Until then their hover preview is a typographic card.
 export const projects: Project[] = [
   {
     id: "chronolegal",
-    keyResult: "Recall@10 of 0.643 with hybrid retrieval + reranking, vs 0.562 for BM25",
     title: "ChronoLegal",
     tagline: "AI legal research assistant",
-    size: "featured",
-    area: "Retrieval",
+    proof: "Recall@10 0.643 vs 0.562 BM25",
+    tags: ["LegalBERT", "ChromaDB", "FastAPI", "Groq"],
+    preview: "/projects/chronolegal/preview.jpg",
     problem:
       "Court judgments are long and hard to search. Finding the passage that answers a question means reading the whole document.",
     pipeline: [
@@ -99,7 +100,8 @@ export const projects: Project[] = [
       // TODO(puneeth): confirm the live site works end to end. On 2026-12-22 the homepage loaded (HTTP 200, title "ChronoLegal").
       live: "https://chronolegal.vercel.app",
     },
-    // Re-encoded from the repo's video (720p H.264). The Google account chooser (5.8–11.9 s) was cut out
+    // Re-encoded from the repo's video and cropped to the app (1280x552): the browser bar, Windows taskbar and
+    // "Activate Windows" watermark are cut out, so no frame shows them. The Google account chooser (5.8–11.9 s) was cut out
     // because it showed a third party's email address. TODO(puneeth): add captions (demo.vtt) if you have a transcript.
     media: {
       src: "/projects/chronolegal/demo.mp4",
@@ -109,11 +111,10 @@ export const projects: Project[] = [
   },
   {
     id: "voice-check-in",
-    keyResult: "127 automated tests; runs with zero API keys by default",
     title: "Voice Check-In",
     tagline: "AI voice agent for healthcare",
-    size: "standard",
-    area: "Voice",
+    proof: "127 automated tests",
+    tags: ["Next.js", "Claude", "Web Speech API", "Vitest"],
     problem:
       "Between visits, care teams can't see how older patients (55+) are doing, and many patients won't type into apps.",
     pipeline: [
@@ -135,11 +136,11 @@ export const projects: Project[] = [
   },
   {
     id: "devinsight",
-    keyResult: "Dockerized backend with GitHub Actions CI",
     title: "DevInsight AI",
     tagline: "RAG developer assistant",
-    size: "standard",
-    area: "Retrieval",
+    proof: "Ask questions about any codebase",
+    tags: ["LangChain", "FAISS", "Gemini", "FastAPI"],
+    preview: "/projects/devinsight/preview.jpg",
     problem: "Understanding an unfamiliar codebase takes hours.",
     pipeline: [
       "Upload a zip or source files",
@@ -161,11 +162,10 @@ export const projects: Project[] = [
   },
   {
     id: "road-obstacles",
-    keyResult: "Detects 8 road-obstacle classes on images, video and live webcam/RTSP feeds",
     title: "Road Obstacle Detection",
-    tagline: "YOLOv8 detection dashboard",
-    size: "standard",
-    area: "Vision",
+    tagline: "YOLOv8 dashboard",
+    proof: "Images, video and live webcam",
+    tags: ["YOLOv8", "OpenCV", "Streamlit"],
     problem:
       "A Streamlit dashboard for real-time road obstacle detection on images, videos and a live webcam/RTSP feed, with per-class analytics charts.",
     pipeline: [
@@ -183,11 +183,10 @@ export const projects: Project[] = [
   },
   {
     id: "n8n-generator",
-    keyResult: "Generates a validated n8n workflow JSON, ready to import",
     title: "n8n Workflow Generator",
-    tagline: "Plain English to importable automations",
-    size: "standard",
-    area: "Automation",
+    tagline: "Plain English → importable workflows",
+    proof: "Validated n8n workflow JSON, ready to import",
+    tags: ["Next.js", "Gemini API", "TypeScript"],
     problem: "Describe an automation in plain English and get a valid n8n workflow, ready to import.",
     pipeline: [
       "Plain-English description",
@@ -202,11 +201,10 @@ export const projects: Project[] = [
   },
   {
     id: "selenium-framework",
-    keyResult: "Tests login, search, add-to-cart and checkout, with HTML reports and failure screenshots",
-    title: "Selenium E-Commerce Test Framework",
-    tagline: "QA automation",
-    size: "small",
-    area: "Testing",
+    title: "Selenium E-Commerce Framework",
+    tagline: "Page Object Model test suite",
+    proof: "Login, search, cart and checkout covered",
+    tags: ["Java 17", "Selenium", "TestNG", "Maven"],
     problem:
       "A Page Object Model framework that tests login, product search, add-to-cart and checkout on automationexercise.com, with Extent HTML reports, failure screenshots and Log4j2 logging.",
     pipeline: ["Page objects", "TestNG suites: login, search, cart, checkout", "Extent HTML report + failure screenshots + Log4j2 logs"],
@@ -247,13 +245,6 @@ export const experience: TimelineItem[] = [
 export const certifications = [
   { title: "Understanding Agentic AI", issuer: "AgentAcademy.ai" },
   { title: "AI Fluency: Framework & Foundations", issuer: "Anthropic Skilljar" },
-];
-
-// Every item here appears in a project stack above, or was on the previous skills list.
-export const toolbox: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java", "Kotlin", "C"] },
-  { group: "AI & retrieval", items: ["LangChain", "FAISS", "ChromaDB", "LegalBERT", "YOLOv8", "OpenCV", "PyTorch", "TensorFlow", "scikit-learn", "Claude, Gemini and Groq APIs"] },
-  { group: "Web, infra & testing", items: ["FastAPI", "Next.js", "React", "PostgreSQL", "Redis", "Prisma", "Docker", "Selenium", "TestNG", "Vitest"] },
 ];
 
 export const nav = [

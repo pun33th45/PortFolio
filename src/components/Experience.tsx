@@ -1,16 +1,15 @@
 import { certifications, experience, profile, projects } from "@/data/site";
-import Toolbox from "./Toolbox";
 import { SectionHeading } from "./ui";
 
 export default function Experience() {
   return (
-    <section id="experience" className="mx-auto max-w-page px-5 py-20 sm:px-8">
+    <section id="experience" className="mx-auto max-w-page px-5 py-10 sm:px-8 md:py-14">
       <SectionHeading title="Experience" />
 
-      <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
         <ol className="relative border-l border-rule">
           {experience.map((e) => (
-            <li key={e.id} id={`exp-${e.id}`} className="relative pb-8 pl-6 last:pb-0">
+            <li key={e.id} id={`exp-${e.id}`} className="relative pb-5 pl-6 last:pb-0">
               <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full border border-accent bg-paper" aria-hidden="true" />
               <p className="font-mono text-xs text-muted">{e.when}</p>
               <h3 className="mt-1 font-semibold">
@@ -26,7 +25,7 @@ export default function Experience() {
           ))}
         </ol>
 
-        <div className="space-y-8">
+        <div className="space-y-5">
           <div>
             <h3 className="font-semibold">Education</h3>
             <p className="mt-1 text-fg/85">{profile.education}</p>
@@ -41,12 +40,6 @@ export default function Experience() {
             </ul>
           </div>
         </div>
-      </div>
-
-      <div className="mt-14 border-t border-rule pt-8">
-        <h3 className="font-semibold">Toolbox</h3>
-        <p className="mt-1 text-sm text-muted">Pick a skill to see which projects use it.</p>
-        <Toolbox />
       </div>
     </section>
   );
